@@ -2,7 +2,7 @@
 
 Official website for **Wippix Desktop** (Liquid-Glass Windows 10/11 Skin — Beta) and the upcoming **Wippix Launcher**.
 
-## Included Screenshots (`assets/screenshots/`)
+## Included Screenshots (root folder)
 
 - `full-desktop.jpg` — Full desktop with top menu bar, dynamic pill, widgets, and floating glass dock
 - `wippix-intelligence.jpg` — Wippix Intelligence (On-Device) command bar & Liquid Glass desktop icons
@@ -27,7 +27,7 @@ It displays the latest version tag, release date, file size, download count, and
 
 ### Option 1: GitHub Pages (Easiest)
 1. Create a new repository on GitHub (e.g. `WippixWebsite`).
-2. Upload `index.html`, `styles.css`, `script.js`, and the `assets/` folder.
+2. Upload all files from the `wippix-website` folder (no subfolders needed — `Ctrl+A` and upload!).
 3. Go to **Settings → Pages → Build and deployment → Source: Deploy from a branch** (`main` / `/root`).
 4. Your site will be live at `https://<your-username>.github.io/WippixWebsite/`.
 
