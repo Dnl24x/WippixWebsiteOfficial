@@ -255,6 +255,9 @@ function runIntelCommand(raw) {
   } else if (cmd.includes("discord") || cmd.includes("server")) {
     intelResponse.textContent = "Opening official Wippix Discord...";
     window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
+  } else if (cmd.includes("new") || cmd.includes("whats-new")) {
+    closeIntel();
+    document.getElementById("whats-new")?.scrollIntoView({ behavior: "smooth" });
   } else if (cmd.includes("launcher")) {
     closeIntel();
     document.getElementById("launcher")?.scrollIntoView({ behavior: "smooth" });
