@@ -1,9 +1,15 @@
 const GITHUB_REPO = "Dnl24x/WippixDesktop";
 const RELEASES_PAGE_URL = `https://github.com/${GITHUB_REPO}/releases`;
 const RELEASES_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=1`;
+
+const LAUNCHER_REPO = "Dnl24x/Wippix-Launcher";
+const LAUNCHER_RELEASES_PAGE_URL = `https://github.com/${LAUNCHER_REPO}/releases`;
+const LAUNCHER_RELEASES_API_URL = `https://api.github.com/repos/${LAUNCHER_REPO}/releases?per_page=1`;
+
 const DISCORD_URL = "https://discord.gg/yqVmWStJ64";
 
 let latestDownloadUrl = RELEASES_PAGE_URL;
+let latestLauncherDownloadUrl = LAUNCHER_RELEASES_PAGE_URL;
 
 // Footer copyright year
 const yearEl = document.getElementById("year");
@@ -249,6 +255,9 @@ function runIntelCommand(raw) {
     const next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
     setTheme(next);
     intelResponse.textContent = `Switched to ${next === "light" ? "Light" : "Dark"} Glass.`;
+  } else if (cmd.includes("apk") || cmd.includes("android")) {
+    intelResponse.textContent = "Opening latest Wippix Launcher Android Beta APK...";
+    window.open(latestLauncherDownloadUrl, "_blank", "noopener,noreferrer");
   } else if (cmd.includes("download") || cmd.includes("beta") || cmd.includes("setup")) {
     intelResponse.textContent = "Opening latest Wippix Desktop Beta download...";
     window.open(latestDownloadUrl, "_blank", "noopener,noreferrer");
@@ -432,3 +441,82 @@ async function loadLatestRelease() {
 }
 
 loadLatestRelease();
+
+// Live GitHub Releases Integration for Wippix Launcher (Android APK)
+async function loadLatestLauncherRelease() {
+  const tagEl = document.getElementById("gh-launcher-tag");
+  const statsEl = document.getElementById("gh-launcher-stats");
+  const notesWrap = document.getElementById("gh-launcher-notes-wrap");
+  const notesEl = document.getElementById("gh-launcher-notes");
+  const downloadLabelEl = document.getElementById("launcher-download-label");
+  const downloadFileEl = document.getElementById("launcher-download-file");
+  const wnTagEl = document.getElementById("wn-launcher-tag");
+  const wnBtnLabel = document.getElementById("wn-launcher-btn-label");
+  const metricVersion = document.getElementById("metric-launcher-version");
+  const metricSub = document.getElementById("metric-launcher-sub");
+
+  try {
+    const response = await fetch(LAUNCHER_RELEASES_API_URL, {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+
+    const releases = await response.json();
+    const latest = Array.isArray(releases) ? releases[0] : null;
+    if (!latest) return;
+
+    const version = latest.tag_name || latest.name || "Beta";
+    const shortVersion = version.replace(/-build-\d+$/i, "");
+    const publishedDate = latest.published_at
+      ? new Date(latest.published_at).toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        })
+      : "";
+
+    const assets = Array.isArray(latest.assets) ? latest.assets : [];
+    const apk = assets.find((a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk")) || assets[0];
+    latestLauncherDownloadUrl = (apk && apk.browser_download_url) || latest.html_url || LAUNCHER_RELEASES_PAGE_URL;
+
+    document.querySelectorAll("[data-gh-launcher-download]").forEach((el) => {
+      el.href = latestLauncherDownloadUrl;
+    });
+
+    document.querySelectorAll("[data-gh-launcher-version]").forEach((el) => {
+      el.textContent = shortVersion;
+    });
+
+    if (tagEl) tagEl.textContent = version;
+    if (wnTagEl) wnTagEl.textContent = version;
+    if (metricVersion) metricVersion.textContent = shortVersion;
+
+    const statsParts = [];
+    if (publishedDate) statsParts.push(`Updated ${publishedDate}`);
+    if (apk && apk.size) statsParts.push(formatBytes(apk.size));
+    if (apk && typeof apk.download_count === "number" && apk.download_count > 0) {
+      statsParts.push(`${apk.download_count.toLocaleString()} downloads`);
+      if (metricSub) metricSub.textContent = `Launcher · ${apk.download_count.toLocaleString()} downloads`;
+    }
+    if (statsEl && statsParts.length > 0) statsEl.textContent = statsParts.join(" · ");
+
+    if (downloadLabelEl) downloadLabelEl.textContent = `Download ${shortVersion} APK`;
+    if (wnBtnLabel) wnBtnLabel.textContent = `Download ${shortVersion} APK`;
+    if (downloadFileEl && apk && apk.name) {
+      downloadFileEl.textContent = `${apk.name}${apk.size ? ` · ${formatBytes(apk.size)}` : ""}`;
+    }
+
+    if (notesWrap && notesEl && latest.body) {
+      const cleaned = cleanMarkdown(latest.body);
+      if (cleaned) {
+        notesEl.textContent = cleaned;
+        notesWrap.hidden = false;
+      }
+    }
+  } catch {
+    if (tagEl) tagEl.textContent = "Beta Live";
+    if (statsEl) statsEl.textContent = "Android APK · Hosted on GitHub Releases";
+  }
+}
+
+loadLatestLauncherRelease();

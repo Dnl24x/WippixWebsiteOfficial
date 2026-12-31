@@ -473,6 +473,17 @@ html[data-theme="light"] .grid-overlay {
   transform: translateY(-2px);
 }
 
+.btn-launcher {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(168, 85, 247, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-launcher:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(168, 85, 247, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
 .btn-tag {
   font-size: 0.72rem;
   font-weight: 700;
@@ -545,7 +556,8 @@ html[data-theme="light"] .grid-overlay {
 }
 
 .pill-beta { border-color: var(--amber-border); background: var(--amber-bg); color: var(--amber-text); }
-.pill-soon { border-color: var(--purple-border); background: var(--purple-bg); color: var(--purple-text); }
+.pill-soon,
+.pill-new { border-color: var(--purple-border); background: var(--purple-bg); color: var(--purple-text); }
 
 .dot { width: 7px; height: 7px; border-radius: 50%; }
 .dot-amber { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
@@ -776,6 +788,113 @@ html[data-theme="light"] .grid-overlay {
   max-width: 620px;
   color: var(--text-muted);
   font-size: 0.97rem;
+}
+
+/* Brand-New Wippix Launcher Release Banner */
+.wn-launcher-banner {
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  padding: 34px 36px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  border-top: 2px solid #a855f7;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(168, 85, 247, 0.2), transparent 55%),
+    var(--bg-panel);
+}
+
+.wn-launcher-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wn-pill-new {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  box-shadow: 0 6px 18px rgba(168, 85, 247, 0.4);
+}
+
+.badge-android,
+.badge-new-beta {
+  background: rgba(168, 85, 247, 0.16);
+  color: var(--purple-text);
+  border: 1px solid var(--purple-border);
+}
+
+.badge-version {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.wn-launcher-left h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+  letter-spacing: -0.03em;
+}
+
+.wn-launcher-left p {
+  margin: 0 0 22px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.wn-launcher-left strong { color: var(--text); }
+
+.wn-launcher-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.launcher-hero-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 22px;
+  border-radius: 20px;
+  background: rgba(10, 14, 26, 0.62);
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  text-align: center;
+}
+
+.launcher-banner-icon {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 16px 36px rgba(168, 85, 247, 0.36);
+}
+
+.launcher-banner-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.launcher-banner-chips span {
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+.release-tag-purple {
+  color: var(--purple-text);
+  background: var(--purple-bg);
+  border-color: var(--purple-border);
 }
 
 /* What's New Single Spotlight Banner */
@@ -1788,6 +1907,7 @@ html[data-theme="light"] .grid-overlay {
 
 /* Responsive */
 @media (max-width: 980px) {
+  .wn-launcher-banner { grid-template-columns: 1fr; padding: 26px; }
   .wn-spotlight { grid-template-columns: 1fr; }
   .wn-spotlight-media { border-right: none; border-bottom: 1px solid var(--border); min-height: 240px; }
   .bento-wide { grid-column: span 1; grid-template-columns: 1fr; }
