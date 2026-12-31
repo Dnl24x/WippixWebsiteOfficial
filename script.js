@@ -30,6 +30,61 @@ window.addEventListener(
   { passive: true }
 );
 
+// Sector Switcher (Wippix Launcher vs Wippix Desktop — same page!)
+const sectorPanels = {
+  launcher: document.getElementById("sector-launcher"),
+  desktop: document.getElementById("sector-desktop")
+};
+
+function switchSector(sectorKey, { scrollTop = true, updateHash = true } = {}) {
+  const key = sectorPanels[sectorKey] ? sectorKey : "launcher";
+
+  Object.entries(sectorPanels).forEach(([name, panel]) => {
+    if (!panel) return;
+    const isMatch = name === key;
+    panel.hidden = !isMatch;
+    panel.classList.toggle("active", isMatch);
+    if (isMatch) {
+      panel.querySelectorAll(".reveal").forEach((el) => el.classList.add("in-view"));
+    }
+  });
+
+  document.querySelectorAll("[data-sector]").forEach((btn) => {
+    const isMatch = btn.dataset.sector === key;
+    btn.classList.toggle("active", isMatch);
+    if (btn.getAttribute("role") === "tab") {
+      btn.setAttribute("aria-selected", String(isMatch));
+    }
+  });
+
+  if (updateHash) {
+    try {
+      history.replaceState(null, "", `#${key}`);
+    } catch {}
+  }
+
+  if (scrollTop) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+document.querySelectorAll("[data-sector]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    switchSector(btn.dataset.sector);
+    if (mobileMenu && !mobileMenu.hidden) {
+      mobileMenu.hidden = true;
+      menuToggle?.setAttribute("aria-expanded", "false");
+    }
+  });
+});
+
+// Respect initial URL hash (#desktop or #launcher), defaulting to Wippix Launcher!
+const initialHash = window.location.hash.replace("#", "").toLowerCase();
+switchSector(initialHash === "desktop" ? "desktop" : "launcher", {
+  scrollTop: false,
+  updateHash: false
+});
+
 // Staggered Scroll Reveal
 const revealEls = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
@@ -264,23 +319,18 @@ function runIntelCommand(raw) {
   } else if (cmd.includes("discord") || cmd.includes("server")) {
     intelResponse.textContent = "Opening official Wippix Discord...";
     window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
-  } else if (cmd.includes("new") || cmd.includes("whats-new")) {
+  } else if (cmd.includes("desktop") || cmd.includes("windows")) {
     closeIntel();
-    document.getElementById("whats-new")?.scrollIntoView({ behavior: "smooth" });
+    switchSector("desktop");
   } else if (cmd.includes("launcher")) {
     closeIntel();
-    document.getElementById("launcher")?.scrollIntoView({ behavior: "smooth" });
+    switchSector("launcher");
   } else if (cmd.includes("gallery") || cmd.includes("screen")) {
     closeIntel();
-    document.getElementById("preview")?.scrollIntoView({ behavior: "smooth" });
-  } else if (cmd.includes("install") || cmd.includes("guide")) {
-    closeIntel();
-    document.getElementById("install")?.scrollIntoView({ behavior: "smooth" });
-  } else if (cmd.includes("faq") || cmd.includes("help")) {
-    closeIntel();
-    document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" });
+    switchSector("desktop", { scrollTop: false });
+    setTimeout(() => document.getElementById("preview")?.scrollIntoView({ behavior: "smooth" }), 60);
   } else {
-    intelResponse.textContent = "Try 'light', 'dark', 'download', 'gallery', 'launcher', 'install', 'faq', or 'discord'.";
+    intelResponse.textContent = "Try 'launcher', 'desktop', 'apk', 'light', 'dark', 'gallery', or 'discord'.";
   }
 }
 
@@ -427,11 +477,12 @@ async function loadLatestRelease() {
       downloadFileEl.textContent = `${asset.name}${asset.size ? ` · ${formatBytes(asset.size)}` : ""}`;
     }
 
-    if (notesWrap && notesEl && latest.body) {
+    if (notesEl && latest.body) {
       const cleaned = cleanMarkdown(latest.body);
       if (cleaned) {
         notesEl.textContent = cleaned;
-        notesWrap.hidden = false;
+        notesEl.hidden = false;
+        if (notesWrap) notesWrap.hidden = false;
       }
     }
   } catch {
@@ -501,16 +552,23 @@ async function loadLatestLauncherRelease() {
     if (statsEl && statsParts.length > 0) statsEl.textContent = statsParts.join(" · ");
 
     if (downloadLabelEl) downloadLabelEl.textContent = `Download ${shortVersion} APK`;
+    const heroLauncherBtn = document.getElementById("hero-launcher-btn-label");
+    if (heroLauncherBtn) heroLauncherBtn.textContent = `Download ${shortVersion} APK`;
+    const heroLauncherMeta = document.getElementById("hero-launcher-meta");
+    if (heroLauncherMeta) {
+      heroLauncherMeta.textContent = `Latest build ${version}${publishedDate ? ` (${publishedDate})` : ""} on GitHub Releases`;
+    }
     if (wnBtnLabel) wnBtnLabel.textContent = `Download ${shortVersion} APK`;
     if (downloadFileEl && apk && apk.name) {
       downloadFileEl.textContent = `${apk.name}${apk.size ? ` · ${formatBytes(apk.size)}` : ""}`;
     }
 
-    if (notesWrap && notesEl && latest.body) {
+    if (notesEl && latest.body) {
       const cleaned = cleanMarkdown(latest.body);
       if (cleaned) {
         notesEl.textContent = cleaned;
-        notesWrap.hidden = false;
+        notesEl.hidden = false;
+        if (notesWrap) notesWrap.hidden = false;
       }
     }
   } catch {

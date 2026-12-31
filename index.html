@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wippix — Liquid Glass for Windows 10/11 &amp; Android (Beta Live)</title>
-  <meta name="description" content="Download Wippix Launcher (Android Beta) and Wippix Desktop (Windows 10 &amp; 11 Beta) — real Liquid Glass refraction across your phone and PC." />
+  <title>Wippix — Wippix Launcher (Android Beta) &amp; Wippix Desktop (Windows 10/11)</title>
+  <meta name="description" content="Happy New Year 2027! Download the brand-new Wippix Launcher Beta for Android and Wippix Desktop Beta for Windows 10 &amp; 11 — real Liquid Glass refraction." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Wippix — Liquid Glass Desktop &amp; Brand New Android Launcher (Beta Live)" />
-  <meta property="og:description" content="Wippix Launcher Beta is out now for Android (APK) alongside Wippix Desktop Beta for Windows 10 &amp; 11. Real Liquid Glass refraction on phone and PC." />
+  <meta property="og:title" content="Wippix — Wippix Launcher Beta (Android) &amp; Wippix Desktop (Windows)" />
+  <meta property="og:description" content="Happy New Year 2027! Experience real Liquid Glass refraction with Wippix Launcher (Android Beta) and Wippix Desktop (Windows 10/11 Beta)." />
   <meta property="og:image" content="full-desktop.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Wippix — Liquid Glass Desktop &amp; Android Launcher (Beta Live)" />
+  <meta name="twitter:title" content="Wippix — Liquid Glass Launcher &amp; Desktop" />
   <meta name="twitter:description" content="Download Wippix Launcher Beta for Android and Wippix Desktop Beta for Windows 10/11." />
   <meta name="twitter:image" content="full-desktop.jpg" />
   <meta name="theme-color" content="#05070e" />
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -32,6 +32,17 @@
     <div class="grid-overlay"></div>
   </div>
 
+  <!-- Happy New Year 2027 Slogan Bar -->
+  <div class="new-year-bar" role="banner">
+    <div class="container new-year-inner">
+      <span class="ny-sparkle" aria-hidden="true">&#10024;</span>
+      <span class="ny-text">
+        <strong>Happy New Year 2027!</strong> New year, new glass — <strong>Wippix Launcher Beta</strong> is officially live for Android.
+      </span>
+      <span class="ny-pill mono">2027</span>
+    </div>
+  </div>
+
   <!-- Floating Glass Top Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -40,14 +51,31 @@
         <span class="brand-name">Wippix</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#whats-new">What's New</a>
-        <a href="#features">Features</a>
-        <a href="#products">Downloads</a>
-        <a href="#preview">Gallery</a>
-        <a href="#install">Setup</a>
-        <a href="#faq">FAQ</a>
-      </nav>
+      <!-- Primary Sector Switcher (Same Page!) -->
+      <div class="sector-switcher" role="tablist" aria-label="Switch Wippix product sector">
+        <button
+          type="button"
+          class="sector-tab active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="sector-launcher"
+          data-sector="launcher"
+        >
+          <span>Wippix Launcher</span>
+          <span class="sector-chip mono">NEW</span>
+        </button>
+        <button
+          type="button"
+          class="sector-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="sector-desktop"
+          data-sector="desktop"
+        >
+          <span>Wippix Desktop</span>
+          <span class="sector-chip sector-chip-win mono">Win</span>
+        </button>
+      </div>
 
       <div class="nav-actions">
         <button type="button" class="intel-trigger" id="nav-intel-btn" title="Open Wippix Intelligence (Alt + Space)">
@@ -61,9 +89,6 @@
           </svg>
           Discord
         </a>
-        <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-gh-download>
-          Download Beta
-        </a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
           <span></span>
           <span></span>
@@ -75,12 +100,8 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="mobile-menu" hidden>
       <div class="container mobile-menu-inner">
-        <a href="#whats-new" class="mobile-link">What's New</a>
-        <a href="#features" class="mobile-link">What's Included</a>
-        <a href="#products" class="mobile-link">Desktop Beta &amp; Launcher</a>
-        <a href="#preview" class="mobile-link">Screenshots Gallery</a>
-        <a href="#install" class="mobile-link">Install &amp; Setup Guide</a>
-        <a href="#faq" class="mobile-link">FAQ</a>
+        <button type="button" class="mobile-link mobile-sector-btn" data-sector="launcher">Wippix Launcher (Android Beta)</button>
+        <button type="button" class="mobile-link mobile-sector-btn" data-sector="desktop">Wippix Desktop (Windows 10/11 Beta)</button>
         <div class="mobile-menu-actions">
           <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer" class="btn btn-launcher btn-full" data-gh-launcher-download>
             Download Launcher Beta (Android)
@@ -97,855 +118,750 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-emblem reveal">
-          <div class="emblem-ring">
-            <img src="wippix-logo.webp" alt="Wippix" class="hero-logo" width="84" height="84" />
-          </div>
+    <!-- Shared Live Liquid Glass Theme Bar -->
+    <div class="container top-theme-wrap">
+      <div class="live-theme-bar" aria-label="Try Wippix Liquid Glass theme live">
+        <span class="theme-bar-label mono">TRY LIQUID GLASS LIVE</span>
+        <div class="theme-mode-switch" role="group" aria-label="Glass appearance">
+          <button type="button" class="mode-btn active" data-set-theme="dark">Dark Glass</button>
+          <button type="button" class="mode-btn" data-set-theme="light">Light Glass</button>
         </div>
-
-        <div class="hero-badges reveal">
-          <span class="pill pill-new">
-            <span class="dot dot-purple"></span>
-            NEW: Wippix Launcher Beta Live &middot; Android APK
-          </span>
-          <span class="pill pill-beta">
-            <span class="dot dot-amber"></span>
-            Wippix Desktop Beta Live &middot; Windows 10/11
-          </span>
+        <div class="accent-swatches" role="group" aria-label="Accent colour">
+          <button type="button" class="swatch active" data-set-accent="blue" style="--swatch:#2294ff" aria-label="Blue accent"></button>
+          <button type="button" class="swatch" data-set-accent="indigo" style="--swatch:#6366f1" aria-label="Indigo accent"></button>
+          <button type="button" class="swatch" data-set-accent="purple" style="--swatch:#a855f7" aria-label="Purple accent"></button>
+          <button type="button" class="swatch" data-set-accent="rose" style="--swatch:#f43f5e" aria-label="Rose accent"></button>
+          <button type="button" class="swatch" data-set-accent="amber" style="--swatch:#f59e0b" aria-label="Amber accent"></button>
+          <button type="button" class="swatch" data-set-accent="emerald" style="--swatch:#10b981" aria-label="Emerald accent"></button>
         </div>
-
-        <h1 class="hero-title reveal">
-          Windows &amp; Android,<br />
-          <span class="text-gradient">reimagined in Liquid Glass.</span>
-        </h1>
-
-        <p class="hero-subtitle reveal">
-          The brand-new <strong>Wippix Launcher Beta</strong> is officially out for <strong>Android</strong> with real-time Liquid Glass refraction — alongside <strong>Wippix Desktop Beta</strong> for <strong>Windows 10 &amp; 11</strong>.
-        </p>
-
-        <div class="hero-cta reveal">
-          <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer" class="btn btn-launcher btn-lg" data-gh-launcher-download>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Download Wippix Launcher</span>
-            <span class="btn-tag" data-gh-launcher-version>Android Beta</span>
-          </a>
-          <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg btn-glow" data-gh-download>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span data-gh-cta-label>Download Wippix Desktop</span>
-            <span class="btn-tag" data-gh-version>Win Beta</span>
-          </a>
-          <a href="https://discord.gg/yqVmWStJ64" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-lg">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
-            </svg>
-            Join Discord
-          </a>
-        </div>
-
-        <!-- Live Interactive Theme & Accent Bar (Mirrors Wippix Settings!) -->
-        <div class="live-theme-bar reveal" aria-label="Try Wippix Liquid Glass theme live">
-          <span class="theme-bar-label mono">TRY LIQUID GLASS LIVE</span>
-          <div class="theme-mode-switch" role="group" aria-label="Glass appearance">
-            <button type="button" class="mode-btn active" data-set-theme="dark">Dark Glass</button>
-            <button type="button" class="mode-btn" data-set-theme="light">Light Glass</button>
-          </div>
-          <div class="accent-swatches" role="group" aria-label="Accent colour">
-            <button type="button" class="swatch active" data-set-accent="blue" style="--swatch:#2294ff" aria-label="Blue accent"></button>
-            <button type="button" class="swatch" data-set-accent="indigo" style="--swatch:#6366f1" aria-label="Indigo accent"></button>
-            <button type="button" class="swatch" data-set-accent="purple" style="--swatch:#a855f7" aria-label="Purple accent"></button>
-            <button type="button" class="swatch" data-set-accent="rose" style="--swatch:#f43f5e" aria-label="Rose accent"></button>
-            <button type="button" class="swatch" data-set-accent="amber" style="--swatch:#f59e0b" aria-label="Amber accent"></button>
-            <button type="button" class="swatch" data-set-accent="emerald" style="--swatch:#10b981" aria-label="Emerald accent"></button>
-          </div>
-        </div>
-
-        <p class="hero-note reveal">
-          <span class="mono">Windows 10 / 11 Only</span> &middot;
-          <span id="hero-release-meta">Latest Beta Setup hosted on GitHub Releases</span>
-        </p>
       </div>
+    </div>
 
-      <!-- 3D Tilt Widescreen Hero Showcase -->
-      <div class="container hero-showcase-wrap reveal">
-        <div class="tilt-stage" id="hero-tilt">
-          <button
-            type="button"
-            class="hero-showcase"
-            data-lightbox-src="full-desktop.jpg"
-            data-lightbox-caption="Wippix Desktop — Full desktop with top menu bar, dynamic pill, frosted glass widgets, and floating dock."
-            aria-label="Enlarge full Wippix Desktop screenshot"
-          >
-            <img
-              src="full-desktop.jpg"
-              alt="Wippix Desktop running on Windows with top menu bar, Calendar, Weather, and Reminders widgets, and floating glass dock"
-              class="hero-showcase-img"
-            />
-            <div class="showcase-sheen" aria-hidden="true"></div>
-            <div class="showcase-bar">
-              <span class="showcase-chip mono">LIVE WINDOWS 11 BUILD</span>
-              <span class="zoom-badge mono">Click to inspect full screen &nearr;</span>
+    <!-- =================================================================== -->
+    <!-- SECTOR 1: WIPPIX LAUNCHER (DEFAULT / MAIN ATTRACTION)               -->
+    <!-- =================================================================== -->
+    <div id="sector-launcher" class="sector-panel active" role="tabpanel">
+      <!-- Launcher Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-emblem reveal">
+            <div class="emblem-ring emblem-ring-launcher">
+              <img src="wippix-logo-bg.jpg" alt="Wippix Launcher" class="hero-logo-framed" width="90" height="90" />
             </div>
-          </button>
-        </div>
-      </div>
+          </div>
 
-      <!-- Quick Highlights Strip -->
-      <div class="container metrics-strip reveal">
-        <div class="metric-item glass-panel">
-          <strong class="mono" id="metric-launcher-version">Beta Live</strong>
-          <span id="metric-launcher-sub">Wippix Launcher (Android)</span>
-        </div>
-        <div class="metric-item glass-panel">
-          <strong class="mono" id="metric-version">Beta Live</strong>
-          <span id="metric-sub">Wippix Desktop (Win 10/11)</span>
-        </div>
-        <div class="metric-item glass-panel">
-          <strong class="mono">Real Glass</strong>
-          <span>Edge refraction &amp; blur</span>
-        </div>
-        <div class="metric-item glass-panel">
-          <strong class="mono">100% Free</strong>
-          <span>Hosted on GitHub Releases</span>
-        </div>
-      </div>
-    </section>
+          <div class="hero-badges reveal">
+            <span class="pill pill-new">
+              <span class="dot dot-purple"></span>
+              BRAND NEW &middot; Wippix Launcher Beta Live
+            </span>
+            <span class="pill pill-ny">
+              &#10024; Happy New Year 2027
+            </span>
+          </div>
 
-    <!-- What's New Section (Brand New Wippix Launcher Beta + Wippix Connect & Holiday Mode) -->
-    <section id="whats-new" class="whats-new-section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow mono">JUST RELEASED</span>
-          <h2>What's New in Wippix</h2>
-          <p class="section-sub">
-            The brand-new <strong>Wippix Launcher Beta</strong> is officially live for Android, alongside <strong>Wippix Connect &amp; Holiday Mode</strong> on Wippix Desktop.
+          <h1 class="hero-title reveal">
+            Wippix Launcher.<br />
+            <span class="text-gradient">Real Liquid Glass for Android.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal">
+            Ring in <strong>2027</strong> with our brand-new iOS-inspired <strong>Android launcher</strong> — built from the ground up with <strong>real-time edge refraction</strong>, specular highlights, a curved glass dock, categorized App Library, and Liquid Glass Control Center.
           </p>
-        </div>
 
-        <!-- Featured Brand-New Release Banner: Wippix Launcher Beta -->
-        <article class="wn-launcher-banner glass-panel spotlight-card reveal">
-          <div class="wn-launcher-left">
-            <div class="wn-launcher-badges">
-              <span class="wn-pill-new mono">BRAND NEW RELEASE</span>
-              <span class="badge badge-android">Android APK &middot; Beta</span>
-              <span class="badge badge-version mono" id="wn-launcher-tag">v0.9.47</span>
-            </div>
-            <h3>Wippix Launcher Beta is finally here.</h3>
-            <p>
-              An iOS-inspired Android launcher built from the ground up around <strong>real-time Liquid Glass refraction</strong>, specular highlights, dynamic glass distortion, a curved glass dock, categorized App Library, and Liquid Glass Control Center.
-            </p>
-            <div class="wn-launcher-actions">
-              <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer" class="btn btn-launcher btn-lg" data-gh-launcher-download>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span id="wn-launcher-btn-label">Download Wippix-Launcher.apk</span>
-              </a>
-              <a href="#launcher" class="btn btn-glass btn-lg">See Launcher Details</a>
-            </div>
-          </div>
-          <div class="wn-launcher-right">
-            <div class="launcher-hero-card">
-              <img src="wippix-logo-bg.jpg" alt="Wippix Launcher Icon" class="launcher-banner-icon" width="76" height="76" />
-              <div class="launcher-banner-chips">
-                <span class="mono">Liquid-Glass Refraction</span>
-                <span class="mono">Curved Glass Dock</span>
-                <span class="mono">App Library</span>
-                <span class="mono">Control Center</span>
-                <span class="mono">Crystal Glass Clock</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Wippix Desktop Latest Update: Wippix Connect & Holiday Mode -->
-        <article class="wn-spotlight glass-panel spotlight-card reveal">
-          <button
-            type="button"
-            class="wn-spotlight-media"
-            data-lightbox-src="connect-christmas.jpg"
-            data-lightbox-caption="Wippix Desktop: Wippix Connect &amp; Christmas Mode — Companion device pairing, 60fps Falling Snowfall, Holiday Glow Lights, and Christmas Aurora Wallpaper."
-            aria-label="Enlarge Wippix Connect and Holiday Mode screenshot"
-          >
-            <img src="connect-christmas.jpg" alt="Wippix Connect and Christmas Holiday Mode panel" />
-            <span class="wn-badge mono">DESKTOP UPDATE</span>
-          </button>
-          <div class="wn-spotlight-body">
-            <span class="feature-tag mono">WIPPIX DESKTOP &middot; WHAT'S NEW</span>
-            <h3>Wippix Connect &amp; Holiday Mode</h3>
-            <p>
-              Open the new panel straight from your top menu bar to pair companion devices with <strong>Wippix Connect</strong>, or switch to the <strong>Christmas</strong> tab for seasonal desktop effects:
-            </p>
-            <ul class="wn-list">
-              <li><strong>Wippix Connect</strong> — Instant companion device pairing right from the menu bar.</li>
-              <li><strong>Falling Snowfall</strong> — Smooth 60fps winter snow overlay across your desktop.</li>
-              <li><strong>Holiday Glow Lights</strong> — Subtle frosted bokeh garland glowing under your menu bar.</li>
-              <li><strong>Christmas Aurora Wallpaper</strong> — Apply the seasonal Aurora backdrop in one click.</li>
-            </ul>
-            <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-gh-download>
-              Download Desktop Beta
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Bento Grid: What's Included in Wippix Desktop -->
-    <section id="features" class="features-section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow mono">EVERY DETAIL CRAFTED</span>
-          <h2>Everything that comes with Wippix Desktop</h2>
-          <p class="section-sub">
-            Not just a wallpaper or icon pack — a complete Liquid Glass desktop layer built for Windows 10 &amp; 11. Click any card to inspect full-size.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <!-- Wide Hero Bento 1: Wippix Intelligence -->
-          <article class="bento-card bento-wide glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="wippix-intelligence.jpg"
-              data-lightbox-caption="Wippix Intelligence (On-Device) — Glowing full-screen edge border with quick actions right above the dock."
-              aria-label="Enlarge Wippix Intelligence screenshot"
-            >
-              <img src="wippix-intelligence.jpg" alt="Wippix Intelligence On-Device assistant with glowing screen edge" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <div class="bento-meta">
-                <span class="feature-tag mono">WIPPIX INTELLIGENCE &middot; ON-DEVICE</span>
-                <span class="mini-pill mono">Spotlight + PC Control</span>
-              </div>
-              <h3>Ask anything or control your PC — right above the dock</h3>
-              <p>Summon <strong>Wippix Intelligence</strong> with a full-screen glowing edge frame and quick pills for <strong>PC Stats</strong>, <strong>Toggle Dark/Light</strong>, <strong>Screenshot</strong>, <strong>Settings</strong>, and <strong>Lock Screen</strong>.</p>
-            </div>
-          </article>
-
-          <!-- Bento 2: Liquid Glass Files Explorer -->
-          <article class="bento-card glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="files-app.jpg"
-              data-lightbox-caption="Liquid Glass Files Explorer — Browse Windows drives and folders with Quick Access, search, + Folder, and + File."
-              aria-label="Enlarge Liquid Glass Files Explorer screenshot"
-            >
-              <img src="files-app.jpg" alt="Wippix Desktop Liquid Glass Files Explorer" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <span class="feature-tag mono">FILES EXPLORER</span>
-              <h3>Liquid Glass Files</h3>
-              <p>A built-in frosted glass Windows file explorer with Quick Access (<code>C:</code>, <code>D:</code>, Desktop, Documents, Pictures, Music), in-folder search, <strong>+ Folder</strong>, and <strong>+ File</strong>.</p>
-            </div>
-          </article>
-
-          <!-- Bento 3: Control Centre -->
-          <article class="bento-card glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="control-centre.jpg"
-              data-lightbox-caption="Liquid Glass Control Centre — Wi-Fi, Bluetooth, Media Player, Focus, Display &amp; Sound sliders, Mission Control, and Lock Screen."
-              aria-label="Enlarge Control Centre screenshot"
-            >
-              <img src="control-centre.jpg" alt="Wippix Desktop Control Centre" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <span class="feature-tag mono">CONTROL CENTRE</span>
-              <h3>Liquid Glass Control Centre</h3>
-              <p>Wi-Fi, Bluetooth, Media Player, Focus mode, Desktop toggle, smooth Display &amp; Sound sliders, Mission Control, and Lock Screen in one translucent sheet.</p>
-            </div>
-          </article>
-
-          <!-- Bento 4: Quick Scratchpad & Stage Manager -->
-          <article class="bento-card glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="quick-scratchpad.jpg"
-              data-lightbox-caption="Quick Scratchpad — Auto-saving floating glass notepad with quick toggles for Desktop Stacks, Stage Manager, Dynamic Island, and Copy Note."
-              aria-label="Enlarge Quick Scratchpad screenshot"
-            >
-              <img src="quick-scratchpad.jpg" alt="Wippix Desktop Quick Scratchpad" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <span class="feature-tag mono">SCRATCHPAD &amp; STAGE MANAGER</span>
-              <h3>Quick Scratchpad &amp; Quick Toggles</h3>
-              <p>Jot down quick notes, links, or ideas with auto-save — plus instant toggles for <strong>Desktop Stacks</strong>, <strong>Stage Manager</strong>, <strong>Dynamic Island</strong>, and <strong>Copy Note</strong>.</p>
-            </div>
-          </article>
-
-          <!-- Bento 5: Widgets & Menu Bar -->
-          <article class="bento-card glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="widgets.jpg"
-              data-lightbox-caption="Desktop Widgets &amp; Top Menu Bar — Frosted Calendar, live Weather, interactive Reminders, and Alt + Space Spotlight."
-              aria-label="Enlarge Desktop Widgets screenshot"
-            >
-              <img src="widgets.jpg" alt="Wippix Desktop Widgets and Top Menu Bar" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <span class="feature-tag mono">WIDGETS &amp; MENU BAR</span>
-              <h3>Glass Widgets &amp; Spotlight</h3>
-              <p>Frosted Calendar, live Weather, and interactive Reminders right on your wallpaper, paired with a top menu bar and <code>Alt + Space</code> Spotlight.</p>
-            </div>
-          </article>
-
-          <!-- Bento 6: Glass Dock & System Menu -->
-          <article class="bento-card glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="dock-magnify.jpg"
-              data-lightbox-caption="Liquid Glass Dock — Hover magnification, floating app label pills, and active running indicator dots."
-              aria-label="Enlarge Liquid Glass Dock screenshot"
-            >
-              <img src="dock-magnify.jpg" alt="Wippix Liquid Glass Dock with hover magnification" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <span class="feature-tag mono">FLOATING GLASS DOCK</span>
-              <h3>Dock Magnification &amp; Active Dots</h3>
-              <p>Smooth hover magnification across your pinned and running Windows apps with frosted floating app labels and active indicator dots.</p>
-            </div>
-          </article>
-
-          <!-- Bento 7: Wippix System Menu -->
-          <article class="bento-card glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="system-menu.jpg"
-              data-lightbox-caption="Wippix System Menu — Quick access to Settings, Lock Screen, Credits, Sleep, Restart, Shut down, and What's New."
-              aria-label="Enlarge Wippix System Menu screenshot"
-            >
-              <img src="system-menu.jpg" alt="Wippix Desktop System Menu dropdown" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <span class="feature-tag mono">SYSTEM MENU</span>
-              <h3>Top-Left Wippix Menu</h3>
-              <p>Instant access to <strong>Settings</strong>, <strong>Lock Screen</strong>, <strong>Credits</strong>, <strong>Sleep</strong>, <strong>Restart</strong>, <strong>Shut down</strong>, and <strong>What's New</strong> right from the top-left corner.</p>
-            </div>
-          </article>
-
-          <!-- Bento 8: Liquid Glass Settings -->
-          <article class="bento-card glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="settings.jpg"
-              data-lightbox-caption="Wippix Settings — Dark Glass &amp; Light Glass themes, 6 Accent Colours, Glass refraction slider, Liquid Glass icons, UI sound effects, and Reduce motion."
-              aria-label="Enlarge Wippix Settings screenshot"
-            >
-              <img src="settings.jpg" alt="Wippix Desktop Liquid Glass Settings app" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <span class="feature-tag mono">WIPPIX SETTINGS</span>
-              <h3>Refraction, Themes &amp; UI Sounds</h3>
-              <p>Switch between <strong>Dark Glass</strong> and <strong>Light Glass</strong>, pick from 6 Accent Colours, dial in the <strong>Glass refraction</strong> slider, and toggle glossy icons &amp; soft UI sound effects.</p>
-            </div>
-          </article>
-
-          <!-- Bento 9: Context Menu & Stacks -->
-          <article class="bento-card glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="context-menu.jpg"
-              data-lightbox-caption="Smart Context Menu — New Folder, Customize Lock Screen, Icon Snapping, Arrange Icons, Use Stacks, Show Desktop Icons, and Show Widgets."
-              aria-label="Enlarge Smart Context Menu screenshot"
-            >
-              <img src="context-menu.jpg" alt="Wippix Desktop right-click Context Menu" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <span class="feature-tag mono">CONTEXT MENU &amp; STACKS</span>
-              <h3>Redesigned Right-Click &amp; Glass Icons</h3>
-              <p>Organize clutter with <strong>Use Stacks</strong>, Arrange Icons, Icon Snapping toggle, Show/Hide Desktop Icons, Show Widgets, and glossy Liquid Glass icon styling.</p>
-            </div>
-          </article>
-
-          <!-- Wide Hero Bento 10: Custom Lock Screen & Seamless Setup -->
-          <article class="bento-card bento-wide glass-panel spotlight-card reveal">
-            <button
-              type="button"
-              class="bento-media"
-              data-lightbox-src="lock-screen.jpg"
-              data-lightbox-caption="Custom Lock Screen — Full-screen glass clock, Notification Centre, and local account login."
-              aria-label="Enlarge Custom Lock Screen screenshot"
-            >
-              <img src="lock-screen.jpg" alt="Wippix Desktop Custom Lock Screen" loading="lazy" />
-            </button>
-            <div class="bento-body">
-              <div class="bento-meta">
-                <span class="feature-tag mono">CUSTOM LOCK SCREEN &amp; MIGRATION</span>
-                <span class="mini-pill mono">2nd-Layer Lock &amp; Clock</span>
-              </div>
-              <h3>Glass Lock Screen &amp; 4-Step Seamless Migration</h3>
-              <p>A translucent glass clock and frosted Notification Centre greet you before unlock — and Wippix's guided setup automatically migrates your desktop icons, pinned taskbar apps, wallpaper, and profile.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Two-Product Showcase: Wippix Desktop Beta + Wippix Launcher Beta -->
-    <section id="products" class="products-overview">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow mono">THE WIPPIX ECOSYSTEM</span>
-          <h2>Both Betas are live. Pick your platform.</h2>
-        </div>
-
-        <div class="product-grid">
-          <!-- Wippix Desktop Card -->
-          <article id="desktop" class="product-card card-desktop glass-panel spotlight-card reveal">
-            <div class="card-header">
-              <div class="product-icon icon-desktop">
-                <img src="wippix-logo.webp" alt="Wippix Desktop" width="34" height="34" />
-              </div>
-              <div class="status-badges">
-                <span class="badge badge-beta">Beta &middot; Work in Progress</span>
-                <span class="badge badge-windows">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M3 5.55 10.35 4.5v7.1H3V5.55Zm0 12.9 7.35 1.05v-7.05H3v6Zm8.25 1.18L21 21v-8.55h-9.75v7.18Zm0-15.26v7.23H21V3l-9.75 1.37Z"/>
-                  </svg>
-                  Windows 10 / 11
-                </span>
-              </div>
-            </div>
-
-            <h3 class="product-title">Wippix Desktop</h3>
-            <p class="product-desc">
-              A complete Liquid Glass desktop skin built exclusively for <strong>Windows 10 &amp; Windows 11</strong>. Download the latest beta setup straight from GitHub Releases.
-            </p>
-
-            <!-- Live GitHub Release Info Box -->
-            <div class="release-info-box" id="release-info-box">
-              <div class="release-info-top">
-                <span class="release-label mono">LIVE GITHUB RELEASE</span>
-                <span class="release-tag mono" id="gh-release-tag">Checking GitHub...</span>
-              </div>
-              <div class="release-stats mono" id="gh-release-stats">
-                Windows 10 / 11 &middot; GitHub Releases
-              </div>
-              <div class="release-notes-wrap" id="gh-release-notes-wrap" hidden>
-                <p class="release-notes-preview" id="gh-release-notes"></p>
-              </div>
-            </div>
-
-            <!-- Windows-Only Download Box -->
-            <div class="download-box">
-              <div class="platform-single">
-                <span class="platform-pill">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M3 5.55 10.35 4.5v7.1H3V5.55Zm0 12.9 7.35 1.05v-7.05H3v6Zm8.25 1.18L21 21v-8.55h-9.75v7.18Zm0-15.26v7.23H21V3l-9.75 1.37Z"/>
-                  </svg>
-                  Windows 10 &amp; Windows 11 Only
-                </span>
-                <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer" class="all-releases-link mono">
-                  All Releases &rarr;
-                </a>
-              </div>
-
-              <a
-                href="https://github.com/Dnl24x/WippixDesktop/releases"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary btn-full btn-glow"
-                id="desktop-download-btn"
-                data-gh-download
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span id="desktop-download-label">Download Latest Setup (Beta)</span>
-              </a>
-
-              <div class="download-meta mono" id="desktop-download-file">
-                github.com/Dnl24x/WippixDesktop/releases
-              </div>
-            </div>
-
-            <div class="wip-callout">
+          <div class="hero-cta reveal">
+            <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer" class="btn btn-launcher btn-lg" data-gh-launcher-download>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 0 0 3.53 21H20.47A2 2 0 0 0 22.18 18L13.71 3.86A2 2 0 0 0 10.29 3.86Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <div>
-                <strong>Work in Progress:</strong> Wippix Desktop is in active Beta for Windows 10/11 only (not macOS or Linux). Share feedback or bugs in our Discord!
-              </div>
-            </div>
-          </article>
+              <span id="hero-launcher-btn-label">Download Wippix-Launcher.apk</span>
+              <span class="btn-tag" data-gh-launcher-version>Beta</span>
+            </a>
+            <button type="button" class="btn btn-glass btn-lg" data-sector="desktop">
+              Explore Wippix Desktop (Windows) &rarr;
+            </button>
+          </div>
 
-          <!-- Wippix Launcher Card (LIVE BETA — ANDROID) -->
-          <article id="launcher" class="product-card card-launcher glass-panel spotlight-card reveal">
-            <div class="card-header">
-              <div class="product-icon icon-launcher">
-                <img src="wippix-logo-bg.jpg" alt="Wippix Launcher" class="icon-framed" width="52" height="52" />
-              </div>
-              <div class="status-badges">
-                <span class="badge badge-new-beta">NEW &middot; Beta Live</span>
-                <span class="badge badge-android">Android APK</span>
-              </div>
-            </div>
+          <p class="hero-note reveal">
+            <span class="mono">Android APK &middot; Free Beta</span> &middot;
+            <span id="hero-launcher-meta">Latest build hosted on GitHub Releases</span>
+          </p>
+        </div>
 
-            <h3 class="product-title">Wippix Launcher</h3>
-            <p class="product-desc">
-              An iOS-inspired <strong>Android launcher</strong> built around <strong>real liquid-glass refraction</strong>, smooth animations, and a clean, modern layout — now available to download in Beta!
-            </p>
+        <!-- Launcher Metrics Strip -->
+        <div class="container metrics-strip reveal">
+          <div class="metric-item glass-panel">
+            <strong class="mono" id="metric-launcher-version">Beta Live</strong>
+            <span id="metric-launcher-sub">Latest Android APK</span>
+          </div>
+          <div class="metric-item glass-panel">
+            <strong class="mono">Real Refraction</strong>
+            <span>Not just flat frosted blur</span>
+          </div>
+          <div class="metric-item glass-panel">
+            <strong class="mono">Crystal Clock</strong>
+            <span>True Glass numeral rendering</span>
+          </div>
+          <div class="metric-item glass-panel">
+            <strong class="mono">100% Free</strong>
+            <span>Direct from GitHub Releases</span>
+          </div>
+        </div>
+      </section>
 
-            <!-- Live GitHub Release Info Box for Wippix Launcher -->
-            <div class="release-info-box" id="launcher-release-info-box">
-              <div class="release-info-top">
-                <span class="release-label mono">LIVE GITHUB RELEASE</span>
-                <span class="release-tag release-tag-purple mono" id="gh-launcher-tag">Checking GitHub...</span>
+      <!-- Live Launcher Download & Release Card -->
+      <section class="launcher-download-section">
+        <div class="container">
+          <article class="launcher-release-card glass-panel spotlight-card reveal">
+            <div class="launcher-release-left">
+              <div class="wn-launcher-badges">
+                <span class="wn-pill-new mono">ANDROID BETA RELEASE</span>
+                <span class="badge badge-version mono" id="gh-launcher-tag">Checking GitHub...</span>
               </div>
-              <div class="release-stats mono" id="gh-launcher-stats">
-                Android APK &middot; GitHub Releases
-              </div>
+              <h2>Download Wippix Launcher</h2>
+              <p class="launcher-release-stats mono" id="gh-launcher-stats">
+                Android APK &middot; Hosted on GitHub Releases
+              </p>
               <div class="release-notes-wrap" id="gh-launcher-notes-wrap" hidden>
                 <p class="release-notes-preview" id="gh-launcher-notes"></p>
               </div>
-            </div>
-
-            <ul class="feature-list">
-              <li>
-                <span class="check-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <div class="launcher-release-actions">
+                <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer" class="btn btn-launcher btn-lg" data-gh-launcher-download>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
-                </span>
-                <div>
-                  <strong>Real Liquid-Glass UI</strong>
-                  <span>Real-time edge refraction, specular highlights, and dynamic glass distortion across the dock, App Library, and Control Center.</span>
-                </div>
-              </li>
-              <li>
-                <span class="check-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <div>
-                  <strong>Custom Home Screen &amp; Widgets</strong>
-                  <span>Clean icon grid with translucent Weather &amp; Calendar widgets and a curved glass dock.</span>
-                </div>
-              </li>
-              <li>
-                <span class="check-icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <div>
-                  <strong>App Library &amp; Control Center</strong>
-                  <span>Glass-framed folders (Suggestions, Recently Added, Utilities, Social) plus rounded Control Center toggles and brightness/volume sliders.</span>
-                </div>
-              </li>
-            </ul>
-
-            <!-- Android APK Download Box -->
-            <div class="download-box">
-              <div class="platform-single">
-                <span class="platform-pill">
-                  Android &middot; Direct APK Install
-                </span>
-                <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer" class="all-releases-link mono">
-                  All Releases &rarr;
+                  <span id="launcher-download-label">Download Wippix-Launcher.apk</span>
+                </a>
+                <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-lg">
+                  View All Releases &rarr;
                 </a>
               </div>
-
-              <a
-                href="https://github.com/Dnl24x/Wippix-Launcher/releases"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-launcher btn-full"
-                id="launcher-download-btn"
-                data-gh-launcher-download
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span id="launcher-download-label">Download Wippix-Launcher.apk (Beta)</span>
-              </a>
-
-              <div class="download-meta mono" id="launcher-download-file">
+              <p class="download-meta-left mono" id="launcher-download-file">
                 github.com/Dnl24x/Wippix-Launcher/releases
-              </div>
+              </p>
             </div>
 
-            <div class="wip-callout">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 0 0 3.53 21H20.47A2 2 0 0 0 22.18 18L13.71 3.86A2 2 0 0 0 10.29 3.86Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <div>
-                <strong>Android Beta:</strong> Enable "Install from unknown sources" on Android to install the APK. Share feedback &amp; bug reports in our Discord!
+            <div class="launcher-release-right">
+              <div class="phone-preview-shell">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="phone-clock">
+                    <span class="phone-date">Thu, 1 Jan 2027</span>
+                    <strong class="phone-time">00:00</strong>
+                  </div>
+                  <div class="phone-widgets">
+                    <div class="phone-widget-tile">
+                      <span class="mono">WEATHER</span>
+                      <strong>18&deg;</strong>
+                    </div>
+                    <div class="phone-widget-tile">
+                      <span class="mono">CALENDAR</span>
+                      <strong>JAN 1</strong>
+                    </div>
+                  </div>
+                  <div class="phone-chips">
+                    <span class="mono">Liquid-Glass UI</span>
+                    <span class="mono">App Library</span>
+                    <span class="mono">Control Center</span>
+                  </div>
+                  <div class="phone-dock">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
               </div>
             </div>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Full Screenshots Gallery -->
-    <section id="preview" class="preview-section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow mono">16 REAL SCREENSHOTS</span>
-          <h2>Explore every screen up close</h2>
-          <p class="section-sub">
-            Switch tabs below or click any screenshot to open the full-screen viewer with arrow-key navigation.
-          </p>
+      <!-- Launcher Features Grid -->
+      <section class="features-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow mono">BUILT FOR ANDROID</span>
+            <h2>What's inside Wippix Launcher</h2>
+            <p class="section-sub">
+              Rebuilt from the ground up with a smoother rendering pipeline and true optical glass effects.
+            </p>
+          </div>
+
+          <div class="launcher-features-grid">
+            <article class="lf-card glass-panel spotlight-card reveal">
+              <span class="lf-num mono">01</span>
+              <h3>Real Liquid-Glass UI</h3>
+              <p>Real-time edge refraction, specular highlights, and dynamic glass distortion across the dock, App Library folders, and Control Center tiles — not just flat frosted blur.</p>
+            </article>
+
+            <article class="lf-card glass-panel spotlight-card reveal">
+              <span class="lf-num mono">02</span>
+              <h3>Custom Home Screen &amp; Widgets</h3>
+              <p>Clean icon grid paired with translucent Weather and Calendar widgets and a signature curved Liquid Glass dock.</p>
+            </article>
+
+            <article class="lf-card glass-panel spotlight-card reveal">
+              <span class="lf-num mono">03</span>
+              <h3>Categorized App Library</h3>
+              <p>Glass-framed smart folders (<code>Suggestions</code>, <code>Recently Added</code>, <code>Utilities</code>, <code>Social</code>, <code>Creativity</code>, and more) with a translucent search bar.</p>
+            </article>
+
+            <article class="lf-card glass-panel spotlight-card reveal">
+              <span class="lf-num mono">04</span>
+              <h3>Liquid Glass Control Center</h3>
+              <p>Rounded glass toggles for Wi-Fi, Bluetooth, media playback, Focus mode, and Flashlight, plus vertical brightness &amp; volume sliders with quick-jump edge icons.</p>
+            </article>
+
+            <article class="lf-card glass-panel spotlight-card reveal">
+              <span class="lf-num mono">05</span>
+              <h3>Crystal Glass Clock</h3>
+              <p>Precision uniform-stroke numerals with crisp flat terminals and true merged glass paths for crystal-clear readability on any wallpaper.</p>
+            </article>
+
+            <article class="lf-card glass-panel spotlight-card reveal">
+              <span class="lf-num mono">06</span>
+              <h3>Smooth Performance</h3>
+              <p>Engineered with a faster rendering pipeline so heavy glass refraction stays fluid and responsive during everyday swipes and animations.</p>
+            </article>
+          </div>
         </div>
+      </section>
 
-        <div class="preview-tabs reveal" role="tablist" aria-label="Screenshot views">
-          <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-preview="full-desktop">Full Desktop</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="wippix-intelligence">Wippix Intelligence</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="files-app">Files Explorer</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="connect-christmas">Connect &amp; Holiday</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="quick-scratchpad">Scratchpad</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="dock-magnify">Glass Dock</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="system-menu">System Menu</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="glass-icons">Glass Icons</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="settings">Settings</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="setup-personalize">Setup Wizard</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="setup-welcome">Migration</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="lock-screen">Lock Screen</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="control-centre">Control Centre</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="widgets">Widgets</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="context-menu">Context Menu</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="lock-clock">Glass Clock</button>
-          <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="launcher-view">Launcher</button>
-        </div>
-
-        <div class="preview-stage glass-panel reveal">
-          <div class="preview-panel active" id="panel-full-desktop" role="tabpanel">
-            <button type="button" class="gallery-frame" data-lightbox-src="full-desktop.jpg" data-lightbox-caption="Full Wippix Desktop — Top menu bar, dynamic pill, frosted widgets, and floating glass dock.">
-              <img src="full-desktop.jpg" alt="Full Wippix Desktop screenshot" class="gallery-img" />
-            </button>
-            <div class="gallery-caption"><strong>Full Desktop &amp; Floating Glass Dock</strong> — Top menu bar, dynamic top pill, desktop widgets, and a centered translucent dock.</div>
+      <!-- Android Install Guide -->
+      <section class="install-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow mono">ANDROID SETUP</span>
+            <h2>How to install Wippix Launcher</h2>
           </div>
 
-          <div class="preview-panel" id="panel-wippix-intelligence" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame" data-lightbox-src="wippix-intelligence.jpg" data-lightbox-caption="Wippix Intelligence (On-Device) — Glowing full-screen border with quick PC Stats, Toggle Dark/Light, Screenshot, Settings, and Lock Screen pills.">
-              <img src="wippix-intelligence.jpg" alt="Wippix Intelligence On-Device with glowing screen edge" class="gallery-img" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Wippix Intelligence (On-Device)</strong> — Rainbow glowing edge frame + quick PC Stats, Toggle Dark/Light, Screenshot, Settings, and Lock Screen right above your dock.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-files-app" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="files-app.jpg" data-lightbox-caption="Liquid Glass Files Explorer — Browse Windows drives and folders with Quick Access, search, + Folder, and + File.">
-              <img src="files-app.jpg" alt="Wippix Liquid Glass Files Explorer screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Liquid Glass Files Explorer</strong> — Frosted glass Windows file browser with Quick Access, search bar, + Folder, and + File.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-connect-christmas" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="connect-christmas.jpg" data-lightbox-caption="Wippix Connect &amp; Christmas Mode — Companion device pairing plus 60fps Falling Snowfall, Holiday Glow Lights, and Aurora Wallpaper.">
-              <img src="connect-christmas.jpg" alt="Wippix Connect and Christmas Holiday Mode screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Wippix Connect &amp; Holiday Mode</strong> — Pair devices with Wippix Connect and toggle 60fps Snowfall, Holiday Glow Lights, and Christmas Aurora Wallpaper.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-quick-scratchpad" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="quick-scratchpad.jpg" data-lightbox-caption="Quick Scratchpad — Auto-saving notes with instant toggles for Desktop Stacks, Stage Manager, Dynamic Island, and Copy Note.">
-              <img src="quick-scratchpad.jpg" alt="Wippix Quick Scratchpad screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Quick Scratchpad &amp; Stage Manager</strong> — Auto-saving frosted notepad with quick toggles for Desktop Stacks, Stage Manager, Dynamic Island, and Copy Note.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-dock-magnify" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="dock-magnify.jpg" data-lightbox-caption="Liquid Glass Dock — Hover magnification, floating app label pills, and active running indicator dots.">
-              <img src="dock-magnify.jpg" alt="Wippix Liquid Glass Dock hover magnification screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Glass Dock Magnification</strong> — Smooth hover zoom, floating app labels, and active running indicators.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-system-menu" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="system-menu.jpg" data-lightbox-caption="Wippix System Menu — Settings, Lock Screen, Credits, Sleep, Restart, Shut down, and What's New.">
-              <img src="system-menu.jpg" alt="Wippix System Menu dropdown screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Wippix System Menu</strong> — Top-left dropdown for Settings, Lock Screen, Credits, power controls, and What's New.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-glass-icons" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="glass-icons.jpg" data-lightbox-caption="Liquid Glass Desktop Icons — Uniform glossy glass framing across all Windows desktop shortcuts.">
-              <img src="glass-icons.jpg" alt="Wippix Liquid Glass desktop icons screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Liquid Glass Desktop Icons</strong> — Cohesive glossy glass tiles across all your Windows apps and shortcuts.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-settings" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="settings.jpg" data-lightbox-caption="Wippix Settings — Dark Glass &amp; Light Glass, Accent Colours, Glass refraction slider, Liquid Glass icons, UI sound effects, and Reduce motion.">
-              <img src="settings.jpg" alt="Wippix Desktop Settings screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Liquid Glass Settings</strong> — Switch between Dark Glass and Light Glass, pick your Accent Colour, tune Glass refraction, and toggle UI sound effects.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-setup-personalize" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="setup-personalize.jpg" data-lightbox-caption="Wippix Setup Wizard — Personalise your profile name, Dark/Light Liquid Glass theme, and accent colour in 4 easy steps.">
-              <img src="setup-personalize.jpg" alt="Wippix Setup personalization screen" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Guided Setup — Make It Yours</strong> — Choose your profile name, Dark Glass or Light Glass appearance, and accent colour during first-time setup.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-setup-welcome" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame" data-lightbox-src="setup-welcome.jpg" data-lightbox-caption="Wippix Setup Welcome — Automatically migrates your desktop icons, pinned taskbar apps, Windows wallpaper, and profile.">
-              <img src="setup-welcome.jpg" alt="Wippix Setup welcome and migration screen" class="gallery-img" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Seamless Windows Migration</strong> — Automatically migrates your desktop icons, pinned taskbar apps, Windows wallpaper, and system accent &amp; profile.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-lock-screen" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame" data-lightbox-src="lock-screen.jpg" data-lightbox-caption="Full Lock Screen — Liquid glass clock, Notification Centre, and local account login.">
-              <img src="lock-screen.jpg" alt="Wippix Desktop full lock screen screenshot" class="gallery-img" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Custom Lock Screen</strong> — Full-screen lock experience with liquid-glass clock, Notification Centre, and account switcher.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-control-centre" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="control-centre.jpg" data-lightbox-caption="Liquid Glass Control Centre — Wi-Fi, Bluetooth, Media Player, Focus, Display &amp; Sound sliders, Mission Control, and Lock Screen.">
-              <img src="control-centre.jpg" alt="Wippix Desktop Control Centre screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Control Centre</strong> — Translucent glass controls for Wi-Fi, Bluetooth, Media, Focus, Display brightness, Sound, Mission Control, and Lock Screen.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-widgets" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="widgets.jpg" data-lightbox-caption="Desktop Widgets &amp; Top Menu Bar — Calendar, Weather, Reminders, and Alt + Space Spotlight.">
-              <img src="widgets.jpg" alt="Wippix Desktop Widgets screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Desktop Widgets &amp; Top Menu Bar</strong> — Frosted glass Calendar, Weather, and interactive Reminders right on your desktop.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-context-menu" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="context-menu.jpg" data-lightbox-caption="Desktop Context Menu — New Folder, Customize Lock Screen, Icon Snapping, Arrange Icons, Use Stacks, Hide Icons, and Show Widgets.">
-              <img src="context-menu.jpg" alt="Wippix Desktop Context Menu screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Smart Right-Click Context Menu</strong> — Built-in Stacks, Arrange Icons, Icon Snapping toggle, Show/Hide Widgets, and Lock Screen customization.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-lock-clock" role="tabpanel" hidden>
-            <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="lock-clock.jpg" data-lightbox-caption="Liquid Glass Clock &amp; Notification Centre — Translucent digital clock and frosted Notification Centre pill.">
-              <img src="lock-clock.jpg" alt="Wippix Desktop Glass Clock and Notification Centre screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
-            </button>
-            <div class="gallery-caption"><strong>Glass Clock &amp; Notification Centre</strong> — Close-up of the translucent lock screen typography and frosted Notification Centre.</div>
-          </div>
-
-          <div class="preview-panel" id="panel-launcher-view" role="tabpanel" hidden>
-            <div class="mockup-screen mockup-launcher">
-              <div class="mockup-wallpaper">
-                <div class="mockup-window">
-                  <div class="mockup-titlebar">
-                    <div class="mockup-dots"><span></span><span></span><span></span></div>
-                    <span class="mono">Wippix Launcher — Android Beta Live</span>
-                    <span class="mockup-win-tag mono">APK AVAILABLE</span>
-                  </div>
-                  <div class="mockup-launcher-body">
-                    <img src="wippix-logo-bg.jpg" alt="Wippix Launcher" class="launcher-concept-icon" width="68" height="68" />
-                    <h4>Wippix Launcher (Android Beta)</h4>
-                    <p>Real-time Liquid Glass refraction, curved glass dock, categorized App Library, and Control Center for Android — screenshots coming soon, APK live now!</p>
-                    <div class="concept-pills">
-                      <span class="mono">Liquid-Glass UI</span>
-                      <span class="mono">App Library</span>
-                      <span class="mono">Control Center</span>
-                    </div>
-                    <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer" class="btn btn-launcher btn-sm" style="margin-top: 10px;" data-gh-launcher-download>
-                      Download Wippix-Launcher.apk
-                    </a>
-                  </div>
-                </div>
-              </div>
+          <div class="steps-grid">
+            <div class="step-card glass-panel reveal">
+              <span class="step-num mono">01</span>
+              <h3>Download the APK</h3>
+              <p>Tap <strong>Download Wippix-Launcher.apk</strong> above to grab the newest Beta directly from GitHub Releases.</p>
+            </div>
+            <div class="step-card glass-panel reveal">
+              <span class="step-num mono">02</span>
+              <h3>Allow Unknown Sources</h3>
+              <p>Open the downloaded APK. If Android asks, enable <strong>Install unknown apps</strong> for your browser.</p>
+            </div>
+            <div class="step-card glass-panel reveal">
+              <span class="step-num mono">03</span>
+              <h3>Set as Default Home</h3>
+              <p>Press your Home button (or open Android Settings &rarr; Default Apps &rarr; Home app) and pick <strong>Wippix Launcher</strong>.</p>
+            </div>
+            <div class="step-card glass-panel reveal">
+              <span class="step-num mono">04</span>
+              <h3>Enjoy &amp; Give Feedback</h3>
+              <p>Explore the glass dock, App Library, and Control Center — and share bugs or ideas in our official Discord!</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Install & Uninstall Guide -->
-    <section id="install" class="install-section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <span class="eyebrow mono">UP AND RUNNING IN MINUTES</span>
-          <h2>Install &amp; Uninstall Guide</h2>
-          <p class="section-sub">Safe, guided setup for Windows 10 &amp; Windows 11 with automatic migration.</p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card glass-panel reveal">
-            <span class="step-num mono">01</span>
-            <h3>Download the Latest Setup</h3>
-            <p>Grab the newest beta setup from <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. Works on Windows 10 &amp; Windows 11 (64-bit).</p>
-          </div>
-          <div class="step-card glass-panel reveal">
-            <span class="step-num mono">02</span>
-            <h3>Run the Installer</h3>
-            <p>Launch the setup file. If Windows SmartScreen appears (normal for new indie beta apps), click <strong>More info &rarr; Run anyway</strong>.</p>
-          </div>
-          <div class="step-card glass-panel reveal">
-            <span class="step-num mono">03</span>
-            <h3>Personalize in Guided Setup</h3>
-            <p>Wippix Setup automatically migrates your desktop icons, pinned apps, and wallpaper — pick Dark or Light Glass, your accent colour, and go.</p>
-          </div>
-          <div class="step-card glass-panel reveal">
-            <span class="step-num mono">04</span>
-            <h3>Easy Uninstall Anytime</h3>
-            <p>Want to go back to default Windows? Run the uninstaller from Windows Settings &rarr; Apps (or the Wippix setup) to cleanly revert.</p>
+      <!-- Cross-Link Card to Wippix Desktop Sector -->
+      <section class="cross-sector-section">
+        <div class="container">
+          <div class="cross-sector-card glass-panel spotlight-card reveal">
+            <div class="cross-sector-left">
+              <span class="eyebrow mono">ALSO FROM WIPPIX</span>
+              <h3>Looking for Wippix Desktop for Windows 10 &amp; 11?</h3>
+              <p>Switch to the <strong>Wippix Desktop</strong> sector to see all 16 real screenshots, Wippix Connect &amp; Holiday Mode, Liquid Glass Files, and download the Windows Beta.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" data-sector="desktop">
+              Open Wippix Desktop Sector &rarr;
+            </button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- FAQ Section -->
-    <section id="faq" class="faq-section">
-      <div class="container faq-container">
-        <div class="section-heading reveal">
-          <span class="eyebrow mono">FAQ</span>
-          <h2>Frequently Asked Questions</h2>
+      <!-- Launcher FAQ -->
+      <section class="faq-section">
+        <div class="container faq-container">
+          <div class="section-heading reveal">
+            <span class="eyebrow mono">LAUNCHER FAQ</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item glass-panel reveal" open>
+              <summary>Which devices support Wippix Launcher?</summary>
+              <p>Wippix Launcher is built for <strong>Android</strong> devices and distributed as a direct <code>Wippix-Launcher.apk</code> download via GitHub Releases.</p>
+            </details>
+            <details class="faq-item glass-panel reveal">
+              <summary>Is Wippix Launcher free?</summary>
+              <p>Yes! Wippix Launcher Beta is completely free to download from <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</p>
+            </details>
+            <details class="faq-item glass-panel reveal">
+              <summary>Why is it in Beta?</summary>
+              <p>We're actively refining edge refraction readability, fixing small Control Center quirks, and polishing animations every build. Join our <a href="https://discord.gg/yqVmWStJ64" target="_blank" rel="noopener noreferrer">Discord</a> to follow every update.</p>
+            </details>
+            <details class="faq-item glass-panel reveal">
+              <summary>Can I switch back to my original Android launcher anytime?</summary>
+              <p>Yes — go to Android Settings &rarr; Apps &rarr; Default apps &rarr; Home app to switch back anytime, or uninstall Wippix Launcher like any normal app.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTOR 2: WIPPIX DESKTOP (WINDOWS 10 / 11 BETA)                     -->
+    <!-- =================================================================== -->
+    <div id="sector-desktop" class="sector-panel" role="tabpanel" hidden>
+      <!-- Desktop Hero -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-emblem reveal">
+            <div class="emblem-ring">
+              <img src="wippix-logo.webp" alt="Wippix Desktop" class="hero-logo" width="84" height="84" />
+            </div>
+          </div>
+
+          <div class="hero-badges reveal">
+            <span class="pill pill-beta">
+              <span class="dot dot-amber"></span>
+              Wippix Desktop Beta Live &middot; Windows 10/11 Only
+            </span>
+            <span class="pill pill-ny">
+              &#10024; Happy New Year 2027
+            </span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            Wippix Desktop.<br />
+            <span class="text-gradient">Windows, in Liquid Glass.</span>
+          </h1>
+
+          <p class="hero-subtitle reveal">
+            A complete Liquid Glass desktop skin for <strong>Windows 10 &amp; 11</strong> — featuring a floating Glass Dock, Control Centre, custom Lock Screen, frosted Widgets, Liquid Glass Files, and <strong>On-Device Wippix Intelligence</strong>.
+          </p>
+
+          <div class="hero-cta reveal">
+            <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg btn-glow" data-gh-download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-gh-cta-label>Download Wippix Desktop</span>
+              <span class="btn-tag" data-gh-version>Win Beta</span>
+            </a>
+            <button type="button" class="btn btn-glass btn-lg" data-sector="launcher">
+              &larr; Switch to Wippix Launcher (Android)
+            </button>
+          </div>
+
+          <p class="hero-note reveal">
+            <span class="mono">Windows 10 / 11 Only (Not macOS or Linux)</span> &middot;
+            <span id="hero-release-meta">Latest Beta Setup hosted on GitHub Releases</span>
+          </p>
         </div>
 
-        <div class="faq-list">
-          <details class="faq-item glass-panel reveal" open>
-            <summary>Which operating systems does Wippix Desktop support?</summary>
-            <p>Wippix Desktop is built exclusively for <strong>Windows 10 and Windows 11</strong>. It is not available for macOS or Linux.</p>
-          </details>
-
-          <details class="faq-item glass-panel reveal">
-            <summary>What features come with Wippix Desktop?</summary>
-            <p>A top menu bar, floating glass Dock, Liquid Glass Control Centre, frosted Desktop Widgets (Calendar, Weather, Reminders), custom Lock Screen with Notification Centre, <strong>Wippix Intelligence (On-Device)</strong>, <code>Alt + Space</code> Spotlight, Liquid Glass Settings (Dark/Light Glass, 6 accent colours, refraction slider, UI sound effects), and a redesigned right-click menu with Stacks.</p>
-          </details>
-
-          <details class="faq-item glass-panel reveal">
-            <summary>Why is Wippix Desktop marked as Beta / Work in Progress?</summary>
-            <p>Wippix Desktop is actively being developed and improved every release. Downloading the Beta lets you experience the skin early and help shape upcoming updates in our Discord.</p>
-          </details>
-
-          <details class="faq-item glass-panel reveal">
-            <summary>Why does Windows SmartScreen show a warning when running the setup?</summary>
-            <p>New independent Windows installers without a paid enterprise signing certificate commonly trigger Microsoft Defender SmartScreen. Always download directly from the official <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> page.</p>
-          </details>
-
-          <details class="faq-item glass-panel reveal">
-            <summary>Can I uninstall Wippix Desktop and go back to default Windows?</summary>
-            <p>Yes — uninstall anytime via Windows Settings &rarr; Apps (or the included uninstaller). Creating a Windows Restore Point before trying any desktop skin is also good practice.</p>
-          </details>
-
-          <details class="faq-item glass-panel reveal">
-            <summary>How do I install Wippix Launcher Beta on Android?</summary>
-            <p>Download <code>Wippix-Launcher.apk</code> from the <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer">Wippix Launcher GitHub Releases</a> page, allow installs from your browser when Android prompts, install the APK, and set Wippix Launcher as your default Home app in Android Settings.</p>
-          </details>
+        <!-- 3D Tilt Widescreen Hero Showcase -->
+        <div class="container hero-showcase-wrap reveal">
+          <div class="tilt-stage" id="hero-tilt">
+            <button
+              type="button"
+              class="hero-showcase"
+              data-lightbox-src="full-desktop.jpg"
+              data-lightbox-caption="Wippix Desktop — Full desktop with top menu bar, dynamic pill, frosted glass widgets, and floating dock."
+              aria-label="Enlarge full Wippix Desktop screenshot"
+            >
+              <img
+                src="full-desktop.jpg"
+                alt="Wippix Desktop running on Windows with top menu bar, Calendar, Weather, and Reminders widgets, and floating glass dock"
+                class="hero-showcase-img"
+              />
+              <div class="showcase-sheen" aria-hidden="true"></div>
+              <div class="showcase-bar">
+                <span class="showcase-chip mono">LIVE WINDOWS 11 BUILD</span>
+                <span class="zoom-badge mono">Click to inspect full screen &nearr;</span>
+              </div>
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Community Banner -->
+        <!-- Desktop Live Release Bar -->
+        <div class="container desktop-release-wrap reveal">
+          <div class="desktop-release-bar glass-panel">
+            <div class="dr-info">
+              <span class="release-label mono">LATEST WINDOWS BETA</span>
+              <div class="dr-row">
+                <span class="release-tag mono" id="gh-release-tag">Checking GitHub...</span>
+                <span class="release-stats mono" id="gh-release-stats">Windows 10 / 11 &middot; GitHub Releases</span>
+              </div>
+              <p class="release-notes-preview" id="gh-release-notes" hidden></p>
+            </div>
+            <div class="dr-actions">
+              <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-gh-download>
+                <span id="desktop-download-label">Download Latest Setup</span>
+              </a>
+              <span class="mono dr-file" id="desktop-download-file">github.com/Dnl24x/WippixDesktop/releases</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desktop What's New: Wippix Connect & Holiday Mode -->
+      <section class="whats-new-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow mono">WHAT'S NEW IN WIPPIX DESKTOP</span>
+            <h2>Wippix Connect &amp; Holiday Mode</h2>
+            <p class="section-sub">
+              Companion device pairing plus a full winter Holiday Mode built right into your top menu bar.
+            </p>
+          </div>
+
+          <article class="wn-spotlight glass-panel spotlight-card reveal">
+            <button
+              type="button"
+              class="wn-spotlight-media"
+              data-lightbox-src="connect-christmas.jpg"
+              data-lightbox-caption="Wippix Desktop: Wippix Connect &amp; Christmas Mode — Companion device pairing, 60fps Falling Snowfall, Holiday Glow Lights, and Christmas Aurora Wallpaper."
+              aria-label="Enlarge Wippix Connect and Holiday Mode screenshot"
+            >
+              <img src="connect-christmas.jpg" alt="Wippix Connect and Christmas Holiday Mode panel" />
+              <span class="wn-badge mono">NEW</span>
+            </button>
+            <div class="wn-spotlight-body">
+              <span class="feature-tag mono">LATEST DESKTOP UPDATE</span>
+              <h3>Wippix Connect &amp; Christmas</h3>
+              <p>
+                Open the panel straight from your top menu bar to pair companion devices with <strong>Wippix Connect</strong>, or switch to the <strong>Christmas</strong> tab for seasonal desktop effects:
+              </p>
+              <ul class="wn-list">
+                <li><strong>Wippix Connect</strong> — Instant companion device pairing right from the menu bar.</li>
+                <li><strong>Falling Snowfall</strong> — Smooth 60fps winter snow overlay across your desktop.</li>
+                <li><strong>Holiday Glow Lights</strong> — Subtle frosted bokeh garland glowing under your menu bar.</li>
+                <li><strong>Christmas Aurora Wallpaper</strong> — Apply the seasonal Aurora backdrop in one click.</li>
+              </ul>
+              <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-gh-download>
+                Download Desktop Beta
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bento Grid: Everything That Comes With Wippix Desktop -->
+      <section class="features-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow mono">EVERY DETAIL CRAFTED</span>
+            <h2>Everything that comes with Wippix Desktop</h2>
+            <p class="section-sub">
+              Click any card to inspect the screenshot full-size.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-wide glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="wippix-intelligence.jpg" data-lightbox-caption="Wippix Intelligence (On-Device) — Glowing full-screen edge border with quick actions right above the dock.">
+                <img src="wippix-intelligence.jpg" alt="Wippix Intelligence On-Device assistant with glowing screen edge" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <div class="bento-meta">
+                  <span class="feature-tag mono">WIPPIX INTELLIGENCE &middot; ON-DEVICE</span>
+                  <span class="mini-pill mono">Spotlight + PC Control</span>
+                </div>
+                <h3>Ask anything or control your PC — right above the dock</h3>
+                <p>Summon <strong>Wippix Intelligence</strong> with a full-screen glowing edge frame and quick pills for <strong>PC Stats</strong>, <strong>Toggle Dark/Light</strong>, <strong>Screenshot</strong>, <strong>Settings</strong>, and <strong>Lock Screen</strong>.</p>
+              </div>
+            </article>
+
+            <article class="bento-card glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="files-app.jpg" data-lightbox-caption="Liquid Glass Files Explorer — Browse Windows drives and folders with Quick Access, search, + Folder, and + File.">
+                <img src="files-app.jpg" alt="Wippix Desktop Liquid Glass Files Explorer" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <span class="feature-tag mono">FILES EXPLORER</span>
+                <h3>Liquid Glass Files</h3>
+                <p>Built-in frosted glass Windows file explorer with Quick Access (<code>C:</code>, <code>D:</code>, Desktop, Documents, Pictures, Music), folder search, <strong>+ Folder</strong>, and <strong>+ File</strong>.</p>
+              </div>
+            </article>
+
+            <article class="bento-card glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="control-centre.jpg" data-lightbox-caption="Liquid Glass Control Centre — Wi-Fi, Bluetooth, Media Player, Focus, Display &amp; Sound sliders, Mission Control, and Lock Screen.">
+                <img src="control-centre.jpg" alt="Wippix Desktop Control Centre" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <span class="feature-tag mono">CONTROL CENTRE</span>
+                <h3>Liquid Glass Control Centre</h3>
+                <p>Wi-Fi, Bluetooth, Media Player, Focus mode, Desktop toggle, Display &amp; Sound sliders, Mission Control, and Lock Screen in one translucent sheet.</p>
+              </div>
+            </article>
+
+            <article class="bento-card glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="quick-scratchpad.jpg" data-lightbox-caption="Quick Scratchpad — Auto-saving floating glass notepad with quick toggles for Desktop Stacks, Stage Manager, Dynamic Island, and Copy Note.">
+                <img src="quick-scratchpad.jpg" alt="Wippix Desktop Quick Scratchpad" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <span class="feature-tag mono">SCRATCHPAD &amp; STAGE MANAGER</span>
+                <h3>Quick Scratchpad &amp; Quick Toggles</h3>
+                <p>Auto-saving frosted notepad with 1-click toggles for <strong>Desktop Stacks</strong>, <strong>Stage Manager</strong>, <strong>Dynamic Island</strong>, and <strong>Copy Note</strong>.</p>
+              </div>
+            </article>
+
+            <article class="bento-card glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="widgets.jpg" data-lightbox-caption="Desktop Widgets &amp; Top Menu Bar — Frosted Calendar, live Weather, interactive Reminders, and Alt + Space Spotlight.">
+                <img src="widgets.jpg" alt="Wippix Desktop Widgets and Top Menu Bar" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <span class="feature-tag mono">WIDGETS &amp; MENU BAR</span>
+                <h3>Glass Widgets &amp; Spotlight</h3>
+                <p>Frosted Calendar, live Weather, and interactive Reminders right on your desktop, paired with a top menu bar and <code>Alt + Space</code> Spotlight.</p>
+              </div>
+            </article>
+
+            <article class="bento-card glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="dock-magnify.jpg" data-lightbox-caption="Liquid Glass Dock — Hover magnification, floating app label pills, and active running indicator dots.">
+                <img src="dock-magnify.jpg" alt="Wippix Liquid Glass Dock with hover magnification" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <span class="feature-tag mono">FLOATING GLASS DOCK</span>
+                <h3>Dock Magnification &amp; Active Dots</h3>
+                <p>Smooth hover magnification across pinned and running Windows apps with frosted floating app labels and active indicator dots.</p>
+              </div>
+            </article>
+
+            <article class="bento-card glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="system-menu.jpg" data-lightbox-caption="Wippix System Menu — Settings, Lock Screen, Credits, Sleep, Restart, Shut down, and What's New.">
+                <img src="system-menu.jpg" alt="Wippix Desktop System Menu dropdown" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <span class="feature-tag mono">SYSTEM MENU</span>
+                <h3>Top-Left Wippix Menu</h3>
+                <p>Instant access to <strong>Settings</strong>, <strong>Lock Screen</strong>, <strong>Credits</strong>, <strong>Sleep</strong>, <strong>Restart</strong>, <strong>Shut down</strong>, and <strong>What's New</strong>.</p>
+              </div>
+            </article>
+
+            <article class="bento-card glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="settings.jpg" data-lightbox-caption="Wippix Settings — Dark Glass &amp; Light Glass themes, 6 Accent Colours, Glass refraction slider, Liquid Glass icons, UI sound effects, and Reduce motion.">
+                <img src="settings.jpg" alt="Wippix Desktop Liquid Glass Settings app" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <span class="feature-tag mono">WIPPIX SETTINGS</span>
+                <h3>Refraction, Themes &amp; UI Sounds</h3>
+                <p>Switch between <strong>Dark Glass</strong> and <strong>Light Glass</strong>, pick from 6 Accent Colours, tune the <strong>Glass refraction</strong> slider, and toggle glossy icons &amp; UI sounds.</p>
+              </div>
+            </article>
+
+            <article class="bento-card glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="context-menu.jpg" data-lightbox-caption="Smart Context Menu — New Folder, Customize Lock Screen, Icon Snapping, Arrange Icons, Use Stacks, Show Desktop Icons, and Show Widgets.">
+                <img src="context-menu.jpg" alt="Wippix Desktop right-click Context Menu" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <span class="feature-tag mono">CONTEXT MENU &amp; STACKS</span>
+                <h3>Redesigned Right-Click &amp; Glass Icons</h3>
+                <p>Organize clutter with <strong>Use Stacks</strong>, Arrange Icons, Icon Snapping toggle, Show/Hide Desktop Icons, Show Widgets, and glossy Liquid Glass icons.</p>
+              </div>
+            </article>
+
+            <article class="bento-card bento-wide glass-panel spotlight-card reveal">
+              <button type="button" class="bento-media" data-lightbox-src="lock-screen.jpg" data-lightbox-caption="Custom Lock Screen — Full-screen glass clock, Notification Centre, and local account login.">
+                <img src="lock-screen.jpg" alt="Wippix Desktop Custom Lock Screen" loading="lazy" />
+              </button>
+              <div class="bento-body">
+                <div class="bento-meta">
+                  <span class="feature-tag mono">CUSTOM LOCK SCREEN &amp; MIGRATION</span>
+                  <span class="mini-pill mono">2nd-Layer Lock &amp; Clock</span>
+                </div>
+                <h3>Glass Lock Screen &amp; 4-Step Seamless Migration</h3>
+                <p>A translucent glass clock and frosted Notification Centre greet you before unlock — and Wippix's guided setup automatically migrates your desktop icons, pinned taskbar apps, wallpaper, and profile.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desktop 16-Screenshot Interactive Gallery -->
+      <section id="preview" class="preview-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow mono">16 REAL SCREENSHOTS</span>
+            <h2>Explore Wippix Desktop up close</h2>
+            <p class="section-sub">Switch tabs or click any screenshot for the full-screen viewer with arrow-key navigation.</p>
+          </div>
+
+          <div class="preview-tabs reveal" role="tablist" aria-label="Screenshot views">
+            <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-preview="full-desktop">Full Desktop</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="wippix-intelligence">Wippix Intelligence</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="files-app">Files Explorer</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="connect-christmas">Connect &amp; Holiday</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="quick-scratchpad">Scratchpad</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="dock-magnify">Glass Dock</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="system-menu">System Menu</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="glass-icons">Glass Icons</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="settings">Settings</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="setup-personalize">Setup Wizard</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="setup-welcome">Migration</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="lock-screen">Lock Screen</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="control-centre">Control Centre</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="widgets">Widgets</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="context-menu">Context Menu</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="lock-clock">Glass Clock</button>
+          </div>
+
+          <div class="preview-stage glass-panel reveal">
+            <div class="preview-panel active" id="panel-full-desktop" role="tabpanel">
+              <button type="button" class="gallery-frame" data-lightbox-src="full-desktop.jpg" data-lightbox-caption="Full Wippix Desktop — Top menu bar, dynamic pill, frosted widgets, and floating glass dock.">
+                <img src="full-desktop.jpg" alt="Full Wippix Desktop screenshot" class="gallery-img" />
+              </button>
+              <div class="gallery-caption"><strong>Full Desktop &amp; Floating Glass Dock</strong> — Top menu bar, dynamic top pill, desktop widgets, and a centered translucent dock.</div>
+            </div>
+            <div class="preview-panel" id="panel-wippix-intelligence" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame" data-lightbox-src="wippix-intelligence.jpg" data-lightbox-caption="Wippix Intelligence (On-Device) — Glowing full-screen border with quick PC Stats, Toggle Dark/Light, Screenshot, Settings, and Lock Screen pills.">
+                <img src="wippix-intelligence.jpg" alt="Wippix Intelligence On-Device screenshot" class="gallery-img" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Wippix Intelligence (On-Device)</strong> — Rainbow glowing edge frame + quick PC controls right above your dock.</div>
+            </div>
+            <div class="preview-panel" id="panel-files-app" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="files-app.jpg" data-lightbox-caption="Liquid Glass Files Explorer — Quick Access, search, + Folder, and + File.">
+                <img src="files-app.jpg" alt="Liquid Glass Files Explorer screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Liquid Glass Files Explorer</strong> — Frosted glass Windows file browser with Quick Access, search, + Folder, and + File.</div>
+            </div>
+            <div class="preview-panel" id="panel-connect-christmas" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="connect-christmas.jpg" data-lightbox-caption="Wippix Connect &amp; Christmas Mode — Device pairing plus 60fps Falling Snowfall, Holiday Glow Lights, and Aurora Wallpaper.">
+                <img src="connect-christmas.jpg" alt="Wippix Connect and Holiday Mode screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Wippix Connect &amp; Holiday Mode</strong> — Companion device pairing + 60fps Snowfall, Holiday Glow Lights, and Aurora Wallpaper.</div>
+            </div>
+            <div class="preview-panel" id="panel-quick-scratchpad" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="quick-scratchpad.jpg" data-lightbox-caption="Quick Scratchpad — Auto-saving notes with toggles for Desktop Stacks, Stage Manager, Dynamic Island, and Copy Note.">
+                <img src="quick-scratchpad.jpg" alt="Quick Scratchpad screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Quick Scratchpad &amp; Stage Manager</strong> — Auto-saving frosted notepad with 1-click toggles.</div>
+            </div>
+            <div class="preview-panel" id="panel-dock-magnify" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="dock-magnify.jpg" data-lightbox-caption="Liquid Glass Dock — Hover magnification, floating app label pills, and active running indicator dots.">
+                <img src="dock-magnify.jpg" alt="Liquid Glass Dock hover magnification screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Glass Dock Magnification</strong> — Smooth hover zoom, floating app labels, and active running indicators.</div>
+            </div>
+            <div class="preview-panel" id="panel-system-menu" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="system-menu.jpg" data-lightbox-caption="Wippix System Menu — Settings, Lock Screen, Credits, Sleep, Restart, Shut down, and What's New.">
+                <img src="system-menu.jpg" alt="Wippix System Menu screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Wippix System Menu</strong> — Top-left dropdown for Settings, Lock Screen, Credits, power controls, and What's New.</div>
+            </div>
+            <div class="preview-panel" id="panel-glass-icons" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="glass-icons.jpg" data-lightbox-caption="Liquid Glass Desktop Icons — Uniform glossy glass framing across all Windows shortcuts.">
+                <img src="glass-icons.jpg" alt="Liquid Glass desktop icons screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Liquid Glass Desktop Icons</strong> — Cohesive glossy glass tiles across all your Windows apps and shortcuts.</div>
+            </div>
+            <div class="preview-panel" id="panel-settings" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="settings.jpg" data-lightbox-caption="Wippix Settings — Dark/Light Glass, 6 Accent Colours, Glass refraction slider, Liquid Glass icons, UI sound effects.">
+                <img src="settings.jpg" alt="Wippix Settings screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Liquid Glass Settings</strong> — Dark &amp; Light Glass, Accent Colours, Glass refraction slider, and UI sound effects.</div>
+            </div>
+            <div class="preview-panel" id="panel-setup-personalize" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="setup-personalize.jpg" data-lightbox-caption="Wippix Setup Wizard — Personalise your profile name, Dark/Light Liquid Glass theme, and accent colour.">
+                <img src="setup-personalize.jpg" alt="Wippix Setup personalization screen" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Guided Setup — Make It Yours</strong> — Choose your profile name, Dark/Light Glass theme, and accent colour.</div>
+            </div>
+            <div class="preview-panel" id="panel-setup-welcome" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame" data-lightbox-src="setup-welcome.jpg" data-lightbox-caption="Seamless Migration — Automatically migrates your desktop icons, pinned taskbar apps, wallpaper, and profile.">
+                <img src="setup-welcome.jpg" alt="Wippix Setup welcome and migration screen" class="gallery-img" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Seamless Windows Migration</strong> — Automatically brings over desktop icons, pinned apps, wallpaper, and profile.</div>
+            </div>
+            <div class="preview-panel" id="panel-lock-screen" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame" data-lightbox-src="lock-screen.jpg" data-lightbox-caption="Custom Lock Screen — Liquid glass clock, Notification Centre, and local account login.">
+                <img src="lock-screen.jpg" alt="Wippix Desktop full lock screen screenshot" class="gallery-img" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Custom Lock Screen</strong> — Full-screen glass clock, Notification Centre, and local account switcher.</div>
+            </div>
+            <div class="preview-panel" id="panel-control-centre" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="control-centre.jpg" data-lightbox-caption="Liquid Glass Control Centre — Wi-Fi, Bluetooth, Media Player, Focus, Display &amp; Sound sliders, Mission Control, Lock Screen.">
+                <img src="control-centre.jpg" alt="Wippix Control Centre screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Control Centre</strong> — Translucent glass controls for Wi-Fi, Bluetooth, Media, Focus, Display, Sound, and Mission Control.</div>
+            </div>
+            <div class="preview-panel" id="panel-widgets" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="widgets.jpg" data-lightbox-caption="Desktop Widgets &amp; Top Menu Bar — Calendar, Weather, Reminders, and Alt + Space Spotlight.">
+                <img src="widgets.jpg" alt="Wippix Desktop Widgets screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Desktop Widgets &amp; Top Menu Bar</strong> — Frosted Calendar, Weather, and interactive Reminders right on your desktop.</div>
+            </div>
+            <div class="preview-panel" id="panel-context-menu" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="context-menu.jpg" data-lightbox-caption="Desktop Context Menu — New Folder, Customize Lock Screen, Icon Snapping, Arrange Icons, Use Stacks, Show Widgets.">
+                <img src="context-menu.jpg" alt="Wippix Context Menu screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Smart Right-Click Context Menu</strong> — Built-in Stacks, Arrange Icons, Icon Snapping toggle, and Lock Screen customization.</div>
+            </div>
+            <div class="preview-panel" id="panel-lock-clock" role="tabpanel" hidden>
+              <button type="button" class="gallery-frame gallery-frame-contained" data-lightbox-src="lock-clock.jpg" data-lightbox-caption="Liquid Glass Clock &amp; Notification Centre — Close-up of translucent lock screen typography.">
+                <img src="lock-clock.jpg" alt="Wippix Glass Clock screenshot" class="gallery-img gallery-img-contained" loading="lazy" />
+              </button>
+              <div class="gallery-caption"><strong>Glass Clock &amp; Notification Centre</strong> — Close-up of the translucent lock screen clock and Notification Centre.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Windows Install Guide -->
+      <section class="install-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow mono">WINDOWS 10 / 11 SETUP</span>
+            <h2>Install &amp; Uninstall Guide</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card glass-panel reveal">
+              <span class="step-num mono">01</span>
+              <h3>Download the Latest Setup</h3>
+              <p>Grab the newest beta setup from <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>. Works on Windows 10 &amp; 11 (64-bit).</p>
+            </div>
+            <div class="step-card glass-panel reveal">
+              <span class="step-num mono">02</span>
+              <h3>Run the Installer</h3>
+              <p>Launch the setup file. If Windows SmartScreen appears, click <strong>More info &rarr; Run anyway</strong>.</p>
+            </div>
+            <div class="step-card glass-panel reveal">
+              <span class="step-num mono">03</span>
+              <h3>Personalize in Guided Setup</h3>
+              <p>Wippix Setup automatically migrates your desktop icons, pinned apps, and wallpaper — pick Dark or Light Glass and go.</p>
+            </div>
+            <div class="step-card glass-panel reveal">
+              <span class="step-num mono">04</span>
+              <h3>Easy Uninstall Anytime</h3>
+              <p>Want default Windows back? Run the uninstaller from Windows Settings &rarr; Apps to cleanly revert.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Desktop FAQ -->
+      <section class="faq-section">
+        <div class="container faq-container">
+          <div class="section-heading reveal">
+            <span class="eyebrow mono">DESKTOP FAQ</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item glass-panel reveal" open>
+              <summary>Which operating systems does Wippix Desktop support?</summary>
+              <p>Wippix Desktop is built exclusively for <strong>Windows 10 and Windows 11</strong>. It is not available for macOS or Linux.</p>
+            </details>
+            <details class="faq-item glass-panel reveal">
+              <summary>Why does Windows SmartScreen show a warning?</summary>
+              <p>New independent Windows installers without a paid enterprise signing certificate often trigger SmartScreen. Always download directly from the official <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> page.</p>
+            </details>
+            <details class="faq-item glass-panel reveal">
+              <summary>Can I uninstall Wippix Desktop and go back to default Windows?</summary>
+              <p>Yes — uninstall anytime via Windows Settings &rarr; Apps (or the included uninstaller). Creating a Windows Restore Point first is also good practice.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Shared Community Banner -->
     <section class="community-section">
       <div class="container">
         <div class="community-banner glass-panel reveal">
@@ -953,7 +869,7 @@
             <img src="wippix-logo.webp" alt="Wippix" class="community-logo" width="56" height="56" />
             <div>
               <h2>Join the official Wippix Discord</h2>
-              <p>Follow development, get beta builds, report bugs, and be first in line when Wippix Launcher drops.</p>
+              <p>Celebrate 2027 with the community — get beta builds, report bugs, and follow both Wippix Launcher &amp; Wippix Desktop updates.</p>
             </div>
           </div>
           <a href="https://discord.gg/yqVmWStJ64" target="_blank" rel="noopener noreferrer" class="btn btn-discord btn-lg">
@@ -970,43 +886,35 @@
       <div class="footer-brand">
         <img src="wippix-logo.webp" alt="Wippix" width="24" height="24" />
         <span class="brand-name">Wippix</span>
-        <span class="footer-copy">&copy; <span id="year"></span> Wippix. All rights reserved.</span>
+        <span class="footer-copy">&copy; <span id="year"></span> Wippix &middot; Happy New Year 2027!</span>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+        <button type="button" class="footer-sector-link" data-sector="launcher">Wippix Launcher</button>
+        <button type="button" class="footer-sector-link" data-sector="desktop">Wippix Desktop</button>
+        <a href="https://github.com/Dnl24x/Wippix-Launcher/releases" target="_blank" rel="noopener noreferrer">Launcher Releases</a>
+        <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer">Desktop Releases</a>
         <a href="https://discord.gg/yqVmWStJ64" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a href="#whats-new">What's New</a>
-        <a href="#features">Features</a>
-        <a href="#desktop">Desktop Beta</a>
-        <a href="#launcher">Launcher</a>
-        <a href="#faq">FAQ</a>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Liquid Glass Dock (Desktop Quick Nav) -->
+  <!-- Floating Liquid Glass Dock (Quick Sector & Action Switcher) -->
   <nav class="floating-dock" aria-label="Quick dock">
-    <a href="#top" class="dock-item" data-tooltip="Home" aria-label="Home">
+    <button type="button" class="dock-item active" data-sector="launcher" data-tooltip="Wippix Launcher (Android)" aria-label="Switch to Wippix Launcher">
+      <img src="wippix-logo-bg.jpg" alt="" class="dock-framed" width="26" height="26" />
+    </button>
+    <button type="button" class="dock-item" data-sector="desktop" data-tooltip="Wippix Desktop (Windows)" aria-label="Switch to Wippix Desktop">
       <img src="wippix-logo.webp" alt="" width="24" height="24" />
-    </a>
-    <a href="#features" class="dock-item" data-tooltip="Features" aria-label="Features">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/><rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.9"/></svg>
-    </a>
-    <a href="#preview" class="dock-item" data-tooltip="Gallery" aria-label="Gallery">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.9"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><path d="M21 15L16 10L8 19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
+    </button>
+    <span class="dock-divider" aria-hidden="true"></span>
     <button type="button" class="dock-item dock-intel" id="dock-intel-btn" data-tooltip="Wippix Intelligence (Alt+Space)" aria-label="Open Wippix Intelligence">
       <span class="intel-orb"></span>
     </button>
     <button type="button" class="dock-item" id="dock-theme-btn" data-tooltip="Toggle Dark / Light Glass" aria-label="Toggle Dark or Light Glass">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <span class="dock-divider" aria-hidden="true"></span>
     <a href="https://discord.gg/yqVmWStJ64" target="_blank" rel="noopener noreferrer" class="dock-item" data-tooltip="Discord" aria-label="Discord">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
-    </a>
-    <a href="https://github.com/Dnl24x/WippixDesktop/releases" target="_blank" rel="noopener noreferrer" class="dock-item dock-download" data-tooltip="Download Beta" aria-label="Download Wippix Desktop Beta" data-gh-download>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </nav>
 
@@ -1021,16 +929,15 @@
         <button type="button" class="intel-close" id="intel-close" aria-label="Close Wippix Intelligence">&times;</button>
       </div>
       <div class="intel-pills">
-        <button type="button" class="intel-pill" data-intel-action="whats-new">What's New</button>
-        <button type="button" class="intel-pill" data-intel-action="download">Download Beta</button>
-        <button type="button" class="intel-pill" data-intel-action="toggle-theme">Toggle Dark/Light</button>
-        <button type="button" class="intel-pill" data-intel-action="gallery">Screenshots</button>
         <button type="button" class="intel-pill" data-intel-action="launcher">Wippix Launcher</button>
+        <button type="button" class="intel-pill" data-intel-action="desktop">Wippix Desktop</button>
+        <button type="button" class="intel-pill" data-intel-action="apk">Download APK</button>
+        <button type="button" class="intel-pill" data-intel-action="toggle-theme">Toggle Dark/Light</button>
         <button type="button" class="intel-pill" data-intel-action="discord">Join Discord</button>
       </div>
       <form id="intel-form" class="intel-input-row">
         <span class="intel-orb"></span>
-        <input type="text" id="intel-input" placeholder="Try: 'light', 'dark', 'download', 'gallery', 'discord', 'faq'..." autocomplete="off" />
+        <input type="text" id="intel-input" placeholder="Try: 'launcher', 'desktop', 'apk', 'light', 'dark', 'discord'..." autocomplete="off" />
         <button type="submit" class="intel-send" aria-label="Run command">&uarr;</button>
       </form>
       <p id="intel-response" class="intel-response" aria-live="polite"></p>
@@ -1055,6 +962,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
