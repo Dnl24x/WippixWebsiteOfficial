@@ -515,6 +515,114 @@ html[data-theme="light"] .ny-pill {
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.7), rgba(168, 85, 247, 0.7));
 }
 
+.phone-real-trigger {
+  position: relative;
+  display: block;
+  width: min(265px, 100%);
+  padding: 9px;
+  cursor: zoom-in;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.phone-real-trigger:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(168, 85, 247, 0.6);
+}
+
+.phone-real-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+
+.phone-zoom-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  color: #fff;
+  background: rgba(7, 10, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+/* Launcher 6-Screen Real Android Gallery */
+.launcher-gallery-section {
+  padding: 20px 0 64px;
+}
+
+.phone-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.phone-shot-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.phone-shot-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-bright);
+}
+
+.phone-shot-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 22px 22px 16px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(168, 85, 247, 0.18), transparent 65%),
+    rgba(6, 9, 18, 0.7);
+  cursor: zoom-in;
+}
+
+.phone-shot-frame img {
+  width: min(215px, 100%);
+  height: auto;
+  border-radius: 26px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.58);
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phone-shot-card:hover .phone-shot-frame img {
+  transform: scale(1.03);
+}
+
+.phone-shot-body {
+  padding: 18px 22px 22px;
+}
+
+.phone-shot-body h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.phone-shot-body p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--text-muted);
+}
+
+.phone-shot-body strong {
+  color: var(--text);
+}
+
 /* Launcher 6-Card Features Grid */
 .launcher-features-grid {
   display: grid;
@@ -2283,6 +2391,7 @@ html[data-theme="light"] .ny-pill {
 
 /* Responsive */
 @media (max-width: 980px) {
+  .phone-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .launcher-release-card { grid-template-columns: 1fr; padding: 26px; }
   .launcher-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wn-launcher-banner { grid-template-columns: 1fr; padding: 26px; }
@@ -2305,7 +2414,8 @@ html[data-theme="light"] .ny-pill {
   .sector-switcher { gap: 2px; padding: 3px; }
   .sector-tab { padding: 6px 10px; font-size: 0.78rem; }
   .sector-chip { display: none; }
-  .launcher-features-grid { grid-template-columns: 1fr; }
+  .launcher-features-grid,
+  .phone-gallery-grid { grid-template-columns: 1fr; }
   .dr-actions { align-items: flex-start; }
   .hero { padding: 36px 0 34px; }
   .wn-spotlight-body { padding: 24px; }

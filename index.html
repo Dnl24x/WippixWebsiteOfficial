@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -242,35 +242,129 @@
             </div>
 
             <div class="launcher-release-right">
-              <div class="phone-preview-shell">
-                <div class="phone-notch"></div>
-                <div class="phone-screen">
-                  <div class="phone-clock">
-                    <span class="phone-date">Thu, 1 Jan 2027</span>
-                    <strong class="phone-time">00:00</strong>
-                  </div>
-                  <div class="phone-widgets">
-                    <div class="phone-widget-tile">
-                      <span class="mono">WEATHER</span>
-                      <strong>18&deg;</strong>
-                    </div>
-                    <div class="phone-widget-tile">
-                      <span class="mono">CALENDAR</span>
-                      <strong>JAN 1</strong>
-                    </div>
-                  </div>
-                  <div class="phone-chips">
-                    <span class="mono">Liquid-Glass UI</span>
-                    <span class="mono">App Library</span>
-                    <span class="mono">Control Center</span>
-                  </div>
-                  <div class="phone-dock">
-                    <span></span><span></span><span></span><span></span>
-                  </div>
-                </div>
-              </div>
+              <button
+                type="button"
+                class="phone-preview-shell phone-real-trigger"
+                data-lightbox-src="launcher-lock-screen.jpg"
+                data-lightbox-caption="Wippix Launcher — Crystal Glass Lock Screen (Winter Edition) with real optical refraction widgets and snowfall."
+                aria-label="Enlarge Wippix Launcher Lock Screen screenshot"
+              >
+                <img src="launcher-lock-screen.jpg" alt="Wippix Launcher Crystal Glass Lock Screen on Android" class="phone-real-img" />
+                <span class="phone-zoom-pill mono">Tap to enlarge</span>
+              </button>
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- Real Wippix Launcher Android Screenshots Showcase -->
+      <section id="launcher-gallery" class="launcher-gallery-section">
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="eyebrow mono">REAL ANDROID SCREENSHOTS</span>
+            <h2>See Wippix Launcher on a real phone</h2>
+            <p class="section-sub">
+              Real optical edge refraction, Crystal Glass lock screen customization, App Library, Wippix OS Settings, and built-in Time Machine updates. Click any screen to view full-size.
+            </p>
+          </div>
+
+          <div class="phone-gallery-grid">
+            <article class="phone-shot-card glass-panel spotlight-card reveal">
+              <button
+                type="button"
+                class="phone-shot-frame"
+                data-lightbox-src="launcher-lock-screen.jpg"
+                data-lightbox-caption="Crystal Glass Lock Screen (Winter Edition) — Real refractive glass numerals, Weather, Battery ring, Notifications, and snowfall."
+              >
+                <img src="launcher-lock-screen.jpg" alt="Wippix Launcher Crystal Glass Lock Screen" loading="lazy" />
+              </button>
+              <div class="phone-shot-body">
+                <span class="feature-tag mono">LOCK SCREEN &middot; WINTER EDITION</span>
+                <h3>Crystal Glass Lock Screen</h3>
+                <p>Refractive glass clock numerals, glass Weather, Battery &amp; Notification widgets, and falling snow.</p>
+              </div>
+            </article>
+
+            <article class="phone-shot-card glass-panel spotlight-card reveal">
+              <button
+                type="button"
+                class="phone-shot-frame"
+                data-lightbox-src="launcher-home.jpg"
+                data-lightbox-caption="Liquid Glass Home Screen — Weather &amp; Calendar widgets, clean icon grid, frosted Search pill, and optical-refraction Glass Dock."
+              >
+                <img src="launcher-home.jpg" alt="Wippix Launcher Home Screen with curved Glass Dock" loading="lazy" />
+              </button>
+              <div class="phone-shot-body">
+                <span class="feature-tag mono">HOME SCREEN &amp; DOCK</span>
+                <h3>Home Screen &amp; Glass Dock</h3>
+                <p>Translucent Weather &amp; Calendar widgets, crisp icon grid, frosted Search pill, and curved glass dock.</p>
+              </div>
+            </article>
+
+            <article class="phone-shot-card glass-panel spotlight-card reveal">
+              <button
+                type="button"
+                class="phone-shot-frame"
+                data-lightbox-src="launcher-app-library.jpg"
+                data-lightbox-caption="Liquid Glass App Library — Real chromatic edge refraction across categorized glass folders (Suggestions, Recently Added, Utilities, Social, Creativity)."
+              >
+                <img src="launcher-app-library.jpg" alt="Wippix Launcher Liquid Glass App Library" loading="lazy" />
+              </button>
+              <div class="phone-shot-body">
+                <span class="feature-tag mono">APP LIBRARY</span>
+                <h3>Optical Refraction Folders</h3>
+                <p>Categorized glass folders with live chromatic edge distortion and a translucent search bar.</p>
+              </div>
+            </article>
+
+            <article class="phone-shot-card glass-panel spotlight-card reveal">
+              <button
+                type="button"
+                class="phone-shot-frame"
+                data-lightbox-src="launcher-lock-editor.jpg"
+                data-lightbox-caption="Lock Screen Font &amp; Color Customizer — Switch between Glass and Solid clock styles, 5 fonts, weight slider, colors, and lock widgets."
+              >
+                <img src="launcher-lock-editor.jpg" alt="Wippix Launcher Lock Screen Font and Color editor" loading="lazy" />
+              </button>
+              <div class="phone-shot-body">
+                <span class="feature-tag mono">CUSTOMIZATION</span>
+                <h3>Font, Color &amp; Glass/Solid Editor</h3>
+                <p>Customize lock screen fonts, stroke thickness, accent colors, widgets, and toggle Glass vs. Solid.</p>
+              </div>
+            </article>
+
+            <article class="phone-shot-card glass-panel spotlight-card reveal">
+              <button
+                type="button"
+                class="phone-shot-frame"
+                data-lightbox-src="launcher-settings.jpg"
+                data-lightbox-caption="Wippix OS Settings — Account &amp; Desktop role sync, Display &amp; Liquid Glass, Wallpaper, Home Screen &amp; Dock, New Year &amp; Winter mode, and Wippix Connect (Phone ↔ PC)."
+              >
+                <img src="launcher-settings.jpg" alt="Wippix OS Settings on Android" loading="lazy" />
+              </button>
+              <div class="phone-shot-body">
+                <span class="feature-tag mono">WIPPIX OS SETTINGS</span>
+                <h3>Settings &amp; Wippix Connect</h3>
+                <p>Display &amp; Liquid Glass, Setup Wizard, New Year &amp; Winter mode, and <strong>Wippix Connect (Phone &harr; PC)</strong>.</p>
+              </div>
+            </article>
+
+            <article class="phone-shot-card glass-panel spotlight-card reveal">
+              <button
+                type="button"
+                class="phone-shot-frame"
+                data-lightbox-src="launcher-updates.jpg"
+                data-lightbox-caption="Built-In Software Updates &amp; Time Machine — Verified OTA updates plus 1-tap clean downgrades to previous Wippix builds."
+              >
+                <img src="launcher-updates.jpg" alt="Wippix Launcher Software Updates and Time Machine version history" loading="lazy" />
+              </button>
+              <div class="phone-shot-body">
+                <span class="feature-tag mono">UPDATES &amp; TIME MACHINE</span>
+                <h3>OTA Updates &amp; Time Machine</h3>
+                <p>Verified in-app updates plus <strong>Time Machine</strong> version history to cleanly downgrade to older builds anytime.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -312,14 +406,14 @@
 
             <article class="lf-card glass-panel spotlight-card reveal">
               <span class="lf-num mono">05</span>
-              <h3>Crystal Glass Clock</h3>
-              <p>Precision uniform-stroke numerals with crisp flat terminals and true merged glass paths for crystal-clear readability on any wallpaper.</p>
+              <h3>Crystal Glass Clock &amp; Editor</h3>
+              <p>Customize fonts, weight, colors, and lock widgets — or switch seamlessly between <strong>Glass</strong> optical numerals and <strong>Solid</strong> clock styles.</p>
             </article>
 
             <article class="lf-card glass-panel spotlight-card reveal">
               <span class="lf-num mono">06</span>
-              <h3>Smooth Performance</h3>
-              <p>Engineered with a faster rendering pipeline so heavy glass refraction stays fluid and responsive during everyday swipes and animations.</p>
+              <h3>Time Machine &amp; Wippix Connect</h3>
+              <p>Built-in verified OTA updates with <strong>Time Machine</strong> clean downgrades, New Year &amp; Winter mode, and <strong>Wippix Connect (Phone &harr; PC)</strong>.</p>
             </article>
           </div>
         </div>
@@ -962,6 +1056,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
